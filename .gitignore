@@ -1,0 +1,17 @@
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python (для будущих этапов проекта)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Локальные исходные данные — не коммитить без разрешения
+*.xlsx
+*.xls
+*.csv

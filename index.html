@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мониторинг MAX — активность пользователей</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--text:#202938;--muted:#758196;--blue:#3978d6;--red:#e05252;--green:#32a852;--line:#e7ebf2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1440px;margin:0 auto;padding:30px 32px 42px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}
+h1{font-size:27px;margin:0 0 7px;font-weight:700;letter-spacing:-.4px}.sub{color:var(--muted);font-size:14px}
+.period-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+label{font-size:12px;color:var(--muted)}select{font:inherit;color:var(--text);background:#fff;border:1px solid #dce2eb;border-radius:8px;padding:9px 11px;outline:none}
+.period-box select{min-width:145px}.section-title{font-size:17px;margin:0 0 13px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:21px 22px 18px;box-shadow:0 3px 14px rgba(25,42,70,.035);min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:5px}
+.card-title{font-size:15px;color:#596579;margin-bottom:5px}.value{font-size:31px;font-weight:700;letter-spacing:-.8px}
+.status{font-size:12px;font-weight:600;padding:6px 9px;border-radius:20px;white-space:nowrap;margin-top:7px}
+.status.good{color:#16803a;background:#e8f7ed}.status.mid{color:#9a6500;background:#fff5df}.status.bad{color:#c53535;background:#ffeded}
+.meta{font-size:12px;color:var(--muted);margin:7px 0 12px}.chart-wrap{height:310px;position:relative}
+.legend-note{display:flex;gap:18px;flex-wrap:wrap;margin-top:9px;color:#647084;font-size:12px}
+.key{display:inline-flex;align-items:center;gap:7px}.swatch{width:22px;height:3px;border-radius:3px;background:var(--blue)}.swatch.dash{height:0;border-top:2px dashed var(--red);background:transparent}.swatch.target{height:0;border-top:2px dashed var(--green);background:transparent}
+.table-card{margin-top:19px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 3px 14px rgba(25,42,70,.035)}
+.table-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.table-head h2{margin:0;font-size:17px}.hint{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--muted);font-size:12px;font-weight:600;padding:11px 12px;border-bottom:1px solid var(--line)}td{padding:14px 12px;border-bottom:1px solid #eff2f6;font-size:14px}tbody tr{cursor:pointer;transition:background .15s}tbody tr:hover{background:#f7f9fc}tbody tr.selected{background:#edf4ff}tbody tr:last-child td{border-bottom:0}.school{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}.pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;background:#eef3fb;color:#45617f}
+.foot{margin-top:14px;color:#8a94a5;font-size:11px;line-height:1.5}
+@media(max-width:850px){.wrap{padding:20px 14px}.cards{grid-template-columns:1fr}header{flex-direction:column}.period-box{width:100%}.period-box select{flex:1;min-width:120px}.chart-wrap{height:280px}}
+@media(max-width:520px){.card,.table-card{padding:16px}.chart-wrap{height:245px}th,td{padding:10px 7px;font-size:12px}.school{max-width:175px}.table-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div><h1>Мониторинг активности пользователей MAX</h1><div class="sub">Динамика активности педагогов и обучающихся · данные из Excel</div></div>
+ <div class="period-box">
+  <div><label for="fromPeriod">Период с</label><br><select id="fromPeriod"></select></div>
+  <div><label for="toPeriod">Период по</label><br><select id="toPeriod"></select></div>
+ </div>
+</header>
+<div class="cards">
+ <section class="card">
+  <div class="card-head"><div><div class="card-title">Активные педагоги</div><div class="value" id="teacherValue">—</div></div><div class="status" id="teacherStatus">—</div></div>
+  <div class="meta">Минимальный уровень — 60% · Целевой показатель — 75%</div>
+  <div class="chart-wrap"><canvas id="teacherChart"></canvas></div>
+  <div class="legend-note"><span class="key"><i class="swatch"></i>Динамика</span><span class="key"><i class="swatch dash"></i>Минимум 60%</span><span class="key"><i class="swatch target"></i>Цель 75%</span></div>
+ </section>
+ <section class="card">
+  <div class="card-head"><div><div class="card-title">Активные обучающиеся</div><div class="value" id="studentValue">—</div></div><div class="status" id="studentStatus">—</div></div>
+  <div class="meta">Минимальный уровень — 20% · Целевой показатель — 30%</div>
+  <div class="chart-wrap"><canvas id="studentChart"></canvas></div>
+  <div class="legend-note"><span class="key"><i class="swatch"></i>Динамика</span><span class="key"><i class="swatch dash"></i>Минимум 20%</span><span class="key"><i class="swatch target"></i>Цель 30%</span></div>
+ </section>
+</div>
+<section class="table-card">
+ <div class="table-head"><h2>Образовательные организации</h2><div class="hint">Нажмите на строку, чтобы посмотреть динамику школы</div></div>
+ <table><thead><tr><th>Образовательная организация</th><th style="text-align:right">Активные педагоги</th><th style="text-align:right">Активные обучающиеся</th><th style="text-align:right">Выбор</th></tr></thead><tbody id="schoolsBody"></tbody></table>
+ <div class="foot">В таблице показаны значения за последний доступный период в исходной книге. Для графиков используется история по всем 50 листам. Источник: «5. Рейтинг_MAX_школы.xlsx».</div>
+</section>
+<div class="foot">Локальный прототип. Для отображения графиков требуется подключение к интернету для загрузки библиотеки Chart.js с CDN.</div>
+</div>
+<script>
+const DB = {"schools":["МАОУ «Начальная школа-детский сад № 52»","МАОУ «СШ № 43»","МАОУ «СШ №42»"],"periods":[{"period":"17.09-24.09.2025","teachers":{"МАОУ «Начальная школа-детский сад № 52»":64.3,"МАОУ «СШ № 43»":17.1,"МАОУ «СШ №42»":18.1},"students":{"МАОУ «Начальная школа-детский сад № 52»":19.6,"МАОУ «СШ № 43»":3.9,"МАОУ «СШ №42»":3.1}},{"period":"25.09-01.10.2025","teachers":{"МАОУ «Начальная школа-детский сад № 52»":53.6,"МАОУ «СШ № 43»":51.2,"МАОУ «СШ №42»":21.7},"students":{"МАОУ «Начальная школа-детский сад № 52»":20.6,"МАОУ «СШ № 43»":5.7,"МАОУ «СШ №42»":2.9}},{"period":"02.10-08.10.2025","teachers":{"МАОУ «Начальная школа-детский сад № 52»":67.9,"МАОУ «СШ № 43»":82.9,"МАОУ «СШ №42»":44.6},"students":{"МАОУ «Начальная школа-детский сад № 52»":19.6,"МАОУ «СШ № 43»":10.4,"МАОУ «СШ №42»":4.2}},{"period":"09.10-15.10.2025","teachers":{"МАОУ «Начальная школа-детский сад № 52»":67.9,"МАОУ «СШ № 43»":78.0,"МАОУ «СШ №42»":48.2},"students":{"МАОУ «Начальная школа-детский сад № 52»":14.1,"МАОУ «СШ № 43»":10.7,"МАОУ «СШ №42»":4.5}},{"period":"16.10-22.10.2025","teachers":{"МАОУ «Начальная школа-детский сад № 52»":78.6,"МАОУ «СШ № 43»":78.0,"МАОУ «СШ №42»":54.2},"students":{"МАОУ «Начальная школа-детский сад № 52»":12.0,"МАОУ «СШ № 43»":11.4,"МАОУ «СШ №42»":4.9}},{"period":"23.10-29.10.2025","teachers":{"МАОУ «Начальная школа-детский сад № 52»":78.6,"МАОУ «СШ № 43»":90.2,"МАОУ «СШ №42»":62.6},"students":{"МАОУ «Начальная школа-детский сад № 52»":13.0,"МАОУ «СШ № 43»":13.4,"МАОУ «СШ №42»":5.3}},{"period":"30.10-05.11.2025","teachers":{"МАОУ «Начальная школа-детский сад № 52»":85.7,"МАОУ «СШ № 43»":75.6,"МАОУ «СШ №42»":48.2},"students":{"МАОУ «Начальная школа-детский сад № 52»":18.5,"МАОУ «СШ № 43»":11.5,"МАОУ «СШ №42»":5.5}},{"period":"06.11-12.11.2025","teachers":{"МАОУ «Начальная школа-детский сад № 52»":64.3,"МАОУ «СШ № 43»":87.8,"МАОУ «СШ №42»":69.9},"students":{"МАОУ «Начальная школа-детский сад № 52»":21.7,"МАОУ «СШ № 43»":18.1,"МАОУ «СШ №42»":7.4}},{"period":"13.11-19.11.2025","teachers":{"МАОУ «Начальная школа-детский сад № 52»":78.6,"МАОУ «СШ № 43»":97.6,"МАОУ «СШ №42»":67.5},"students":{"МАОУ «Начальная школа-детский сад № 52»":21.7,"МАОУ «СШ № 43»":18.4,"МАОУ «СШ №42»":7.3}},{"period":"20.11-26.11.2025","teachers":{"МАОУ «Начальная школа-детский сад № 52»":82.1,"МАОУ «СШ № 43»":95.1,"МАОУ «СШ №42»":68.7},"students":{"МАОУ «Начальная школа-детский сад № 52»":19.6,"МАОУ «СШ № 43»":17.2,"МАОУ «СШ №42»":6.0}},{"period":"27.11-03.12.2025 ","teachers":{"МАОУ «Начальная школа-детский сад № 52»":85.7,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":78.3},"students":{"МАОУ «Начальная школа-детский сад № 52»":27.2,"МАОУ «СШ № 43»":25.8,"МАОУ «СШ №42»":11.2}},{"period":"04.12-10.12.2025","teachers":{"МАОУ «Начальная школа-детский сад № 52»":92.9,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":90.4},"students":{"МАОУ «Начальная школа-детский сад № 52»":28.3,"МАОУ «СШ № 43»":36.0,"МАОУ «СШ №42»":21.4}},{"period":"11.12-17.12.2025","teachers":{"МАОУ «Начальная школа-детский сад № 52»":92.9,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":89.2},"students":{"МАОУ «Начальная школа-детский сад № 52»":31.5,"МАОУ «СШ № 43»":36.8,"МАОУ «СШ №42»":25.8}},{"period":"18.12-24.12.2025","teachers":{"МАОУ «Начальная школа-детский сад № 52»":92.9,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":31.5,"МАОУ «СШ № 43»":35.8,"МАОУ «СШ №42»":27.8}},{"period":"22.12-28.12.2025","teachers":{"МАОУ «Начальная школа-детский сад № 52»":89.3,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":28.3,"МАОУ «СШ № 43»":35.3,"МАОУ «СШ №42»":30.6}},{"period":"29.12.2025-14.01.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":92.9,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":32.6,"МАОУ «СШ № 43»":36.5,"МАОУ «СШ №42»":31.2}},{"period":"15.01-21.01.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":92.9,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":37.0,"МАОУ «СШ № 43»":54.7,"МАОУ «СШ №42»":39.7}},{"period":"22.01-28.01.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":92.9,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":40.2,"МАОУ «СШ № 43»":54.9,"МАОУ «СШ №42»":40.9}},{"period":"29.01-04.02.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":92.9,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":38.0,"МАОУ «СШ № 43»":49.8,"МАОУ «СШ №42»":39.9}},{"period":"05.02-11.02.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":92.9,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":35.9,"МАОУ «СШ № 43»":50.3,"МАОУ «СШ №42»":39.6}},{"period":"12.02-18.02.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":92.9,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":39.1,"МАОУ «СШ № 43»":51.0,"МАОУ «СШ №42»":39.7}},{"period":"19.02-25.02.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":38.2,"МАОУ «СШ № 43»":52.4,"МАОУ «СШ №42»":40.8}},{"period":"26.02-04.03.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":51.7,"МАОУ «СШ № 43»":51.7,"МАОУ «СШ №42»":41.5}},{"period":"05.03-11.03.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":57.3,"МАОУ «СШ № 43»":51.7,"МАОУ «СШ №42»":41.7}},{"period":"12.03-18.03.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":55.1,"МАОУ «СШ № 43»":52.5,"МАОУ «СШ №42»":41.2}},{"period":"19.03-25.03.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":44.9,"МАОУ «СШ № 43»":51.8,"МАОУ «СШ №42»":41.2}},{"period":"26.03-01.04.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":55.1,"МАОУ «СШ № 43»":53.6,"МАОУ «СШ №42»":42.5}},{"period":"02.04-08.04.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":53.9,"МАОУ «СШ № 43»":53.8,"МАОУ «СШ №42»":43.2}},{"period":"09.04-15.04.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":55.1,"МАОУ «СШ № 43»":52.5,"МАОУ «СШ №42»":41.3}},{"period":"16.04-22.04.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":56.2,"МАОУ «СШ № 43»":52.2,"МАОУ «СШ №42»":41.3}},{"period":"23.04-28.04.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":53.8,"МАОУ «СШ № 43»":51.5,"МАОУ «СШ №42»":41.3}},{"period":"29.04-06.05.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":56.2,"МАОУ «СШ № 43»":51.7,"МАОУ «СШ №42»":41.0}},{"period":"07.05-13.05.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":52.8,"МАОУ «СШ № 43»":51.5,"МАОУ «СШ №42»":41.3}},{"period":"14.05-20.05.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":42.7,"МАОУ «СШ № 43»":51.3,"МАОУ «СШ №42»":41.4}},{"period":"21.05-27.05.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":52.8,"МАОУ «СШ № 43»":49.4,"МАОУ «СШ №42»":41.2}},{"period":"28.05-03.06.2026 ","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":47.2,"МАОУ «СШ № 43»":47.6,"МАОУ «СШ №42»":35.3}},{"period":"04.06-10.06.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":39.3,"МАОУ «СШ № 43»":36.6,"МАОУ «СШ №42»":31.6}},{"period":"11.06-17.06.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":96.2,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":42.7,"МАОУ «СШ № 43»":35.4,"МАОУ «СШ №42»":28.7}},{"period":"18.06-01.07.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":96.2,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":47.2,"МАОУ «СШ № 43»":34.0,"МАОУ «СШ №42»":29.1}},{"period":"02.07-29.07.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":29.2,"МАОУ «СШ № 43»":27.0,"МАОУ «СШ №42»":23.8}},{"period":"30.07-26.08.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":96.2,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":34.8,"МАОУ «СШ № 43»":40.1,"МАОУ «СШ №42»":31.3}},{"period":"27.08-03.09.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":96.2,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":42.7,"МАОУ «СШ № 43»":47.6,"МАОУ «СШ №42»":40.0}},{"period":"04.09-09.09.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":96.2,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":41.6,"МАОУ «СШ № 43»":48.2,"МАОУ «СШ №42»":40.2}},{"period":"10.09-16.09.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":47.2,"МАОУ «СШ № 43»":46.1,"МАОУ «СШ №42»":39.8}},{"period":"17.09-23.09.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":47.2,"МАОУ «СШ № 43»":51.1,"МАОУ «СШ №42»":39.8}},{"period":"24.09-06.10.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":42.7,"МАОУ «СШ № 43»":48.3,"МАОУ «СШ №42»":39.4}},{"period":"07.10-14.10.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":42.7,"МАОУ «СШ № 43»":46.2,"МАОУ «СШ №42»":38.7}},{"period":"15.10-22.10.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":40.5,"МАОУ «СШ № 43»":47.6,"МАОУ «СШ №42»":38.5}},{"period":"22.10-13.11.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":40.5,"МАОУ «СШ № 43»":50.4,"МАОУ «СШ №42»":39.3}},{"period":"14.11-02.12.2026","teachers":{"МАОУ «Начальная школа-детский сад № 52»":100.0,"МАОУ «СШ № 43»":100.0,"МАОУ «СШ №42»":100.0},"students":{"МАОУ «Начальная школа-детский сад № 52»":44.9,"МАОУ «СШ № 43»":49.2,"МАОУ «СШ №42»":38.6}}],"latestPeriod":"14.11-02.12.2026"};
+const MIN_T=60, TARGET_T=75, MIN_S=20, TARGET_S=30;
+let selectedSchool=DB.schools[0], teacherChart, studentChart;
+const $=id=>document.getElementById(id);
+const fmt=v=>v==null?'Нет данных':Number(v).toLocaleString('ru-RU',{maximumFractionDigits:1})+'%';
+function status(v,min,target){if(v==null)return ['Нет данных','mid'];if(v>=target)return ['Цель достигнута','good'];if(v>=min)return ['Минимум выполнен','mid'];return ['Ниже минимума','bad'];}
+function makeChart(canvasId,kind,min,target){
+ const ctx=$(canvasId);
+ return new Chart(ctx,{type:'line',data:{labels:[],datasets:[
+  {label:'Динамика',data:[],borderColor:'#3978d6',backgroundColor:'rgba(57,120,214,.10)',borderWidth:2.6,pointRadius:2.5,pointHoverRadius:5,tension:.25,spanGaps:false,fill:true},
+  {label:'Минимум '+min+'%',data:[],borderColor:'#e05252',borderWidth:1.7,borderDash:[7,5],pointRadius:0,pointHoverRadius:0,tension:0,fill:false},
+  {label:'Цель '+target+'%',data:[],borderColor:'#32a852',borderWidth:1.7,borderDash:[7,5],pointRadius:0,pointHoverRadius:0,tension:0,fill:false}
+ ]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#202938',padding:11,callbacks:{label:c=>c.dataset.label+': '+(c.parsed.y==null?'нет данных':fmt(c.parsed.y))}}},scales:{x:{grid:{display:false},ticks:{maxRotation:45,minRotation:35,maxTicksLimit:9,color:'#748095',font:{size:11}}},y:{min:0,max:100,ticks:{stepSize:20,color:'#748095',callback:v=>v+'%'},grid:{color:'#e9edf3'},title:{display:true,text:'Доля, %',color:'#748095'}}}}});
+}
+function fillPeriods(){
+ const from=$('fromPeriod'),to=$('toPeriod');
+ DB.periods.forEach((p,i)=>{from.add(new Option(p.period,i));to.add(new Option(p.period,i));});
+ from.value='0';to.value=String(DB.periods.length-1);
+}
+function rangeData(){
+ let a=Number($('fromPeriod').value),b=Number($('toPeriod').value);
+ if(a>b){[a,b]=[b,a];$('fromPeriod').value=a;$('toPeriod').value=b;}
+ return DB.periods.slice(a,b+1);
+}
+function draw(){
+ const rows=rangeData(),labels=rows.map(x=>x.period);
+ const t=rows.map(x=>x.teachers[selectedSchool]??null),s=rows.map(x=>x.students[selectedSchool]??null);
+ const lastT=[...t].reverse().find(x=>x!=null),lastS=[...s].reverse().find(x=>x!=null);
+ $('teacherValue').textContent=fmt(lastT);$('studentValue').textContent=fmt(lastS);
+ for(const [id,v,min,target] of [['teacherStatus',lastT,MIN_T,TARGET_T],['studentStatus',lastS,MIN_S,TARGET_S]]){
+  const [txt,cls]=status(v,min,target);$(id).textContent=txt;$(id).className='status '+cls;
+ }
+ function updateChart(chart,data,min,target){
+  chart.data.labels=labels;chart.data.datasets[0].data=data;
+  chart.data.datasets[1].data=labels.map(()=>min);chart.data.datasets[2].data=labels.map(()=>target);chart.update();
+ }
+ updateChart(teacherChart,t,MIN_T,TARGET_T);updateChart(studentChart,s,MIN_S,TARGET_S);
+}
+function buildTable(){
+ const body=$('schoolsBody');body.innerHTML='';
+ const latest=DB.periods[DB.periods.length-1];
+ DB.schools.forEach((name,i)=>{
+  const tr=document.createElement('tr');tr.dataset.school=name;
+  const td1=document.createElement('td');td1.className='school';td1.textContent=name;
+  const td2=document.createElement('td');td2.className='num';td2.textContent=fmt(latest.teachers[name]);
+  const td3=document.createElement('td');td3.className='num';td3.textContent=fmt(latest.students[name]);
+  const td4=document.createElement('td');td4.style.textAlign='right';td4.innerHTML='<span class="pill">Открыть</span>';
+  tr.append(td1,td2,td3,td4);tr.addEventListener('click',()=>{selectedSchool=name;[...body.children].forEach(r=>r.classList.toggle('selected',r===tr));draw();});
+  if(i===0)tr.classList.add('selected');body.appendChild(tr);
+ });
+}
+fillPeriods();buildTable();
+teacherChart=makeChart('teacherChart','teachers',MIN_T,TARGET_T);
+studentChart=makeChart('studentChart','students',MIN_S,TARGET_S);
+$('fromPeriod').addEventListener('change',draw);$('toPeriod').addEventListener('change',draw);
+draw();
+</script>
+</body></html>
