@@ -12,8 +12,9 @@
 <header>
  <div><h1>Мониторинг активности пользователей MAX</h1><div class="sub">Динамика активности педагогов и обучающихся · данные из Excel</div></div>
  <div class="period-box">
-  <div><label for="fromPeriod">Период с</label><br><select id="fromPeriod"></select></div>
-  <div><label for="toPeriod">Период по</label><br><select id="toPeriod"></select></div>
+  <div><label for="fromPeriod">С</label><br><input type="date" id="fromPeriod" required></div>
+  <div><label for="toPeriod">По</label><br><input type="date" id="toPeriod" required></div>
+  <div class="period-note" id="periodNote" aria-live="polite"></div>
  </div>
 </header>
 <div class="cards">
@@ -33,7 +34,7 @@
 <section class="table-card">
  <div class="table-head"><h2>Образовательные организации</h2><div class="hint">Нажмите на строку, чтобы посмотреть динамику школы</div></div>
  <table><thead><tr><th>Образовательная организация</th><th style="text-align:right">Активные педагоги</th><th style="text-align:right">Активные обучающиеся</th><th style="text-align:right">Выбор</th></tr></thead><tbody id="schoolsBody"></tbody></table>
- <div class="foot">В таблице показаны значения за последний доступный период в исходной книге. Для графиков используется история по всем 50 листам. Источник: «5. Рейтинг_MAX_школы.xlsx».</div>
+ <div class="foot">В таблице показаны значения за последний отчётный период выбранного диапазона. Источник: «5. Рейтинг_MAX_школы.xlsx».</div>
 </section>
 <div class="foot">Локальный прототип. Для отображения графиков требуется подключение к интернету для загрузки библиотеки Chart.js с CDN.</div>
 </div>
