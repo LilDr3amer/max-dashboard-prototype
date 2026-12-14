@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAX — ИМЦ Статистика</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="../css/main.css"><link rel="stylesheet" href="../css/navigation.css">
+</head>
+<body>
+<div class="wrap"><div class="brand">ИМЦ Статистика</div><nav class="service-nav" aria-label="Сервисы"><a href="../index.html">Главная</a><a href="max.html">MAX</a><a href="ub-cok.html">УБ ЦОК</a><a href="pos.html">ПОС</a></nav>
+<header>
+ <div><h1>Мониторинг активности пользователей MAX</h1><div class="sub">Динамика активности педагогов и обучающихся · данные из Excel</div></div>
+ <div class="period-box">
+  <div><label for="fromPeriod">Период с</label><br><select id="fromPeriod"></select></div>
+  <div><label for="toPeriod">Период по</label><br><select id="toPeriod"></select></div>
+ </div>
+</header>
+<div class="cards">
+ <section class="card">
+  <div class="card-head"><div><div class="card-title">Активные педагоги</div><div class="value" id="teacherValue">—</div></div><div class="status" id="teacherStatus">—</div></div>
+  <div class="meta">Минимальный уровень — 60% · Целевой показатель — 75%</div>
+  <div class="chart-wrap"><canvas id="teacherChart"></canvas></div>
+  <div class="legend-note"><span class="key"><i class="swatch"></i>Динамика</span><span class="key"><i class="swatch dash"></i>Минимум 60%</span><span class="key"><i class="swatch target"></i>Цель 75%</span></div>
+ </section>
+ <section class="card">
+  <div class="card-head"><div><div class="card-title">Активные обучающиеся</div><div class="value" id="studentValue">—</div></div><div class="status" id="studentStatus">—</div></div>
+  <div class="meta">Минимальный уровень — 20% · Целевой показатель — 30%</div>
+  <div class="chart-wrap"><canvas id="studentChart"></canvas></div>
+  <div class="legend-note"><span class="key"><i class="swatch"></i>Динамика</span><span class="key"><i class="swatch dash"></i>Минимум 20%</span><span class="key"><i class="swatch target"></i>Цель 30%</span></div>
+ </section>
+</div>
+<section class="table-card">
+ <div class="table-head"><h2>Образовательные организации</h2><div class="hint">Нажмите на строку, чтобы посмотреть динамику школы</div></div>
+ <table><thead><tr><th>Образовательная организация</th><th style="text-align:right">Активные педагоги</th><th style="text-align:right">Активные обучающиеся</th><th style="text-align:right">Выбор</th></tr></thead><tbody id="schoolsBody"></tbody></table>
+ <div class="foot">В таблице показаны значения за последний доступный период в исходной книге. Для графиков используется история по всем 50 листам. Источник: «5. Рейтинг_MAX_школы.xlsx».</div>
+</section>
+<div class="foot">Локальный прототип. Для отображения графиков требуется подключение к интернету для загрузки библиотеки Chart.js с CDN.</div>
+</div>
+<script type="module" src="../js/modules/max.js"></script>
+</body></html>
