@@ -22,3 +22,5 @@ table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--muted);
 .foot{margin-top:14px;color:#8a94a5;font-size:11px;line-height:1.5}
 @media(max-width:850px){.wrap{padding:20px 14px}.cards{grid-template-columns:1fr}header{flex-direction:column}.period-box{width:100%}.period-box select{flex:1;min-width:120px}.chart-wrap{height:280px}}
 @media(max-width:520px){.card,.table-card{padding:16px}.chart-wrap{height:245px}th,td{padding:10px 7px;font-size:12px}.school{max-width:175px}.table-head{align-items:flex-start;flex-direction:column}}
+
+.period-box input[type=date]{font:inherit;color:var(--text);background:#fff;border:1px solid #dce2eb;border-radius:8px;padding:9px 11px;max-width:100%}.period-note{flex-basis:100%;font-size:12px;color:var(--muted);max-width:440px;line-height:1.5}
