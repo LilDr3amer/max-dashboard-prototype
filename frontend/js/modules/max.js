@@ -27,7 +27,7 @@ const dateLabel=s=>s.split('-').reverse().join('.');
 function draw(){
  const rows=rangeData(),labels=rows.map(x=>dateLabel(x.endDate));
  const a=$('fromPeriod').value,b=$('toPeriod').value;
- $('periodNote').textContent=!a||!b||a>b?'Укажите корректный диапазон дат.':rows.length?'Отчётов: '+rows.length+'. Включены целиком все пересекающиеся отчётные периоды: '+dateLabel(rows[0].startDate)+' — '+dateLabel(rows.at(-1).endDate)+'.':'Нет отчётов за выбранные даты.';
+ $('periodNote').textContent=!a||!b||a>b?'Укажите корректный диапазон дат.':rows.length?'Отчётов: '+rows.length+' · Полный охват: '+dateLabel(rows[0].startDate)+' — '+dateLabel(rows.at(-1).endDate)+'.':'Нет отчётов за выбранные даты.';
  buildTable(rows);
  const t=rows.map(x=>x.teachers[selectedSchool]??null),s=rows.map(x=>x.students[selectedSchool]??null);
  const lastT=[...t].reverse().find(x=>x!=null),lastS=[...s].reverse().find(x=>x!=null);
