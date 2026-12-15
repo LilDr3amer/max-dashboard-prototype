@@ -37,3 +37,5 @@ table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--muted);
 @media(max-width:360px){.period-fields{grid-template-columns:1fr}}
 
 .table-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}.table-tools input{font:inherit;border:1px solid #dce2eb;border-radius:8px;padding:9px 12px;flex:1;min-width:180px}.table-tools select{max-width:100%}#dataStatus{font-size:13px;color:var(--muted)}
+
+.selected-school{margin:0 0 14px}.selected-school h2{font-size:19px;margin:5px 0 0;scroll-margin-top:24px;overflow-wrap:anywhere}#dataStatus[hidden]{display:none}
