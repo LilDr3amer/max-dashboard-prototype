@@ -15,3 +15,8 @@ venv/
 *.xlsx
 *.xls
 *.csv
+
+# Generated local statistics
+/frontend/data/*
+!/frontend/data/.gitkeep
+*.xlsm
