@@ -4,7 +4,7 @@ try {
  if(!response.ok)throw new Error('HTTP '+response.status);
  DB=await response.json();
  if(!DB.schools?.length||!DB.periods?.length)throw new Error('Empty data');
- document.getElementById('dataStatus').textContent='Загружено учреждений: '+DB.schools.length;
+ document.getElementById('dataStatus').hidden=true;
 } catch(error) {
  document.getElementById('dataStatus').textContent='Нет локальных данных MAX. Выполните python scripts/import_max.py и обновите страницу.';
  throw error;
@@ -12,6 +12,9 @@ try {
 const MIN_T=60, TARGET_T=75, MIN_S=20, TARGET_S=30;
 let selectedSchool=DB.schools[0], teacherChart, studentChart;
 const $=id=>document.getElementById(id);
+const schoolNumber=name=>Number(name.match(/№\s*(\d+)/u)?.[1]??Infinity);
+const byNumber=(a,b)=>(schoolNumber(a)-schoolNumber(b))||a.localeCompare(b,'ru',{numeric:true});
+selectedSchool=[...DB.schools].sort(byNumber)[0];
 const fmt=v=>v==null?'Нет данных':Number(v).toLocaleString('ru-RU',{maximumFractionDigits:1})+'%';
 function status(v,min,target){if(v==null)return ['Нет данных','mid'];if(v>=target)return ['Цель достигнута','good'];if(v>=min)return ['Минимум выполнен','mid'];return ['Ниже минимума','bad'];}
 function makeChart(canvasId,kind,min,target){
@@ -35,6 +38,7 @@ function rangeData(){
 }
 const dateLabel=s=>s.split('-').reverse().join('.');
 function draw(){
+ $('selectedSchoolName').textContent=selectedSchool;
  const rows=rangeData(),labels=rows.map(x=>dateLabel(x.endDate));
  const a=$('fromPeriod').value,b=$('toPeriod').value;
  $('periodNote').textContent=!a||!b||a>b?'Укажите корректный диапазон дат.':rows.length?'Отчётов: '+rows.length+' · Полный охват: '+dateLabel(rows[0].startDate)+' — '+dateLabel(rows.at(-1).endDate)+'.':'Нет отчётов за выбранные даты.';
@@ -58,6 +62,7 @@ function buildTable(rows){
  const order=$('schoolSort').value;
  const names=DB.schools.filter(n=>n.toLocaleLowerCase('ru').includes(query));
  names.sort((a,b)=>{
+  if(order==='number')return byNumber(a,b);
   if(order==='name')return a.localeCompare(b,'ru',{numeric:true});
   return (latest?.[order]?.[b]??-1)-(latest?.[order]?.[a]??-1)||a.localeCompare(b,'ru',{numeric:true});
  });
@@ -68,7 +73,7 @@ function buildTable(rows){
   const td2=document.createElement('td');td2.className='num';td2.textContent=fmt(latest?.teachers[name]);
   const td3=document.createElement('td');td3.className='num';td3.textContent=fmt(latest?.students[name]);
   const td4=document.createElement('td');td4.style.textAlign='right';td4.innerHTML='<span class="pill">Открыть</span>';
-  tr.append(td1,td2,td3,td4);tr.addEventListener('click',()=>{selectedSchool=name;[...body.children].forEach(r=>r.classList.toggle('selected',r===tr));draw();});
+  tr.append(td1,td2,td3,td4);tr.addEventListener('click',()=>{selectedSchool=name;[...body.children].forEach(r=>r.classList.toggle('selected',r===tr));draw();$('selectedSchoolName').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
   if(name===selectedSchool)tr.classList.add('selected');body.appendChild(tr);
  });
 }
