@@ -35,3 +35,5 @@ table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--muted);
 .period-note{font-size:12px;line-height:1.45;max-width:none}.period-result{font-size:11px;margin-top:-7px}
 @media(max-width:850px){.period-box{flex:auto;width:100%}}
 @media(max-width:360px){.period-fields{grid-template-columns:1fr}}
+
+.table-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}.table-tools input{font:inherit;border:1px solid #dce2eb;border-radius:8px;padding:9px 12px;flex:1;min-width:180px}.table-tools select{max-width:100%}#dataStatus{font-size:13px;color:var(--muted)}
