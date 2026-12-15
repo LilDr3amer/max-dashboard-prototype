@@ -22,6 +22,7 @@
  </div>
 </header>
 <p id="dataStatus" role="status"></p>
+<div class="selected-school"><div class="hint">Выбранное учреждение</div><h2 id="selectedSchoolName" aria-live="polite">—</h2></div>
 <div class="cards">
  <section class="card">
   <div class="card-head"><div><div class="card-title">Активные педагоги</div><div class="value" id="teacherValue">—</div></div><div class="status" id="teacherStatus">—</div></div>
@@ -38,7 +39,7 @@
 </div>
 <section class="table-card">
  <div class="table-head"><h2>Образовательные организации</h2><div class="hint">Нажмите на строку, чтобы посмотреть динамику школы</div></div>
- <div class="table-tools"><input id="schoolSearch" type="search" placeholder="Поиск учреждения..." aria-label="Поиск учреждения"><select id="schoolSort" aria-label="Сортировка"><option value="name">По названию</option><option value="teachers">По педагогам</option><option value="students">По обучающимся</option></select><span id="schoolCount" class="hint"></span></div>
+ <div class="table-tools"><input id="schoolSearch" type="search" placeholder="Поиск учреждения..." aria-label="Поиск учреждения"><select id="schoolSort" aria-label="Сортировка"><option value="number">По номеру школы</option><option value="name">По названию</option><option value="teachers">По педагогам</option><option value="students">По обучающимся</option></select><span id="schoolCount" class="hint"></span></div>
  <table><thead><tr><th>Образовательная организация</th><th style="text-align:right">Активные педагоги</th><th style="text-align:right">Активные обучающиеся</th><th style="text-align:right">Выбор</th></tr></thead><tbody id="schoolsBody"></tbody></table>
  <div class="foot">В таблице показаны значения за последний отчётный период выбранного диапазона. Источник: «5. Рейтинг_MAX_школы.xlsx».</div>
 </section>
