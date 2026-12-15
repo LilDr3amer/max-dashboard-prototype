@@ -1,4 +1,14 @@
-import { DB } from './max-demo-data.js';
+let DB;
+try {
+ const response=await fetch('../data/max.json',{cache:'no-store'});
+ if(!response.ok)throw new Error('HTTP '+response.status);
+ DB=await response.json();
+ if(!DB.schools?.length||!DB.periods?.length)throw new Error('Empty data');
+ document.getElementById('dataStatus').textContent='Загружено учреждений: '+DB.schools.length;
+} catch(error) {
+ document.getElementById('dataStatus').textContent='Нет локальных данных MAX. Выполните python scripts/import_max.py и обновите страницу.';
+ throw error;
+}
 const MIN_T=60, TARGET_T=75, MIN_S=20, TARGET_S=30;
 let selectedSchool=DB.schools[0], teacherChart, studentChart;
 const $=id=>document.getElementById(id);
@@ -44,7 +54,15 @@ function draw(){
 function buildTable(rows){
  const body=$('schoolsBody');body.innerHTML='';
  const latest=rows.at(-1);
- DB.schools.forEach((name,i)=>{
+ const query=$('schoolSearch').value.trim().toLocaleLowerCase('ru');
+ const order=$('schoolSort').value;
+ const names=DB.schools.filter(n=>n.toLocaleLowerCase('ru').includes(query));
+ names.sort((a,b)=>{
+  if(order==='name')return a.localeCompare(b,'ru',{numeric:true});
+  return (latest?.[order]?.[b]??-1)-(latest?.[order]?.[a]??-1)||a.localeCompare(b,'ru',{numeric:true});
+ });
+ $('schoolCount').textContent=names.length+' из '+DB.schools.length;
+ names.forEach((name,i)=>{
   const tr=document.createElement('tr');tr.dataset.school=name;
   const td1=document.createElement('td');td1.className='school';td1.textContent=name;
   const td2=document.createElement('td');td2.className='num';td2.textContent=fmt(latest?.teachers[name]);
@@ -54,6 +72,8 @@ function buildTable(rows){
   if(name===selectedSchool)tr.classList.add('selected');body.appendChild(tr);
  });
 }
+$('schoolSearch').addEventListener('input',()=>buildTable(rangeData()));
+$('schoolSort').addEventListener('change',()=>buildTable(rangeData()));
 fillPeriods();
 teacherChart=makeChart('teacherChart','teachers',MIN_T,TARGET_T);
 studentChart=makeChart('studentChart','students',MIN_S,TARGET_S);
