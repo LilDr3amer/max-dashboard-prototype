@@ -33,16 +33,17 @@
   <div id="periodError" class="pos-period-error" role="alert" hidden></div>
   <p id="dataStatus" role="status">Загрузка данных…</p>
   <section class="card pos-overview" id="dashboard" hidden aria-labelledby="overviewTitle">
-    <h2 id="overviewTitle">Структура обращений по всем учреждениям</h2>
+    <h2 id="overviewTitle">Общая статистика по всем учреждениям</h2>
     <div class="pos-overview-grid">
       <div class="pos-plot">
         <canvas id="posChart" role="img" aria-label="Доли согласованных обращений и ответов с замечаниями"></canvas>
-        <div class="pos-center"><strong id="centerTotal">—</strong><span>Всего обращений</span></div>
+        <div class="pos-center"><strong id="centerTotal">—</strong><span>обращений</span></div>
       </div>
       <div class="pos-stats">
+        <div class="pos-kpi"><div class="pos-kpi-title">Всего обращений</div><strong id="totalValue">—</strong></div>
         <div class="pos-kpi"><div class="pos-kpi-title"><i class="pos-dot approved"></i>Согласовано с УО</div><strong id="approvedValue">—</strong><span id="approvedNote" class="hint"></span></div>
         <div class="pos-kpi"><div class="pos-kpi-title"><i class="pos-dot remarks"></i>Ответы с замечаниями</div><strong id="remarksValue">—</strong><span id="remarksNote" class="hint"></span></div>
-        <p class="pos-legend-note">Внешнее кольцо — согласование с УО, внутреннее — корректность ответа. Доли от всех обращений за период; фиолетовый цвет — нет данных.</p>
+        <p class="pos-legend-note">Внешнее кольцо — согласование с УО, внутреннее — корректность ответа. Доли считаются от общего числа обращений за период.</p>
       </div>
     </div>
   </section>

@@ -23,8 +23,8 @@ function makeChart() {
     return new Chart($('posChart'),{
         type:'doughnut',
         data:{labels:['Да','Нет','Нет данных'],datasets:[
-            {label:'Согласование с УО',data:[0,0,0],backgroundColor:['#3978d6','#e4e9ef','#9b8aca'],borderColor:'#fff',borderWidth:2,hoverOffset:4},
-            {label:'Корректность ответа',data:[0,0,0],backgroundColor:['#e99745','#e4e9ef','#9b8aca'],borderColor:'#fff',borderWidth:2,hoverOffset:4}
+            {label:'Согласование с УО',data:[0,0,0],backgroundColor:['#32a852','#e4e9ef','#e8bd63'],borderColor:'#fff',borderWidth:2,hoverOffset:4},
+            {label:'Корректность ответа',data:[0,0,0],backgroundColor:['#e05252','#e4e9ef','#e8bd63'],borderColor:'#fff',borderWidth:2,hoverOffset:4}
         ]},
         options:{responsive:true,maintainAspectRatio:false,cutout:'49%',
             animation:motion.matches?false:{duration:650,easing:'easeOutQuart'},
@@ -42,6 +42,7 @@ function makeChart() {
 function updateOverview(rows,invalid) {
     const s=stats(rows);
     set('centerTotal',invalid?'—':number(s.total));
+    set('totalValue',invalid?'—':number(s.total));
     set('approvedValue',invalid?'—':number(s.approval[0])+' · '+percent(s.approval[0],s.total));
     set('remarksValue',invalid?'—':number(s.correctness[0])+' · '+percent(s.correctness[0],s.total));
     set('approvedNote',invalid?'':number(s.approval[1])+' не согласовано'+(s.approval[2]?' · '+number(s.approval[2])+' без данных':''));
