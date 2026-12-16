@@ -1,1 +1,89 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>УБ ЦОК — ИМЦ Статистика</title><link rel="stylesheet" href="../css/main.css"><link rel="stylesheet" href="../css/navigation.css"></head><body><main class="wrap"><div class="brand">ИМЦ Статистика</div><nav class="service-nav" aria-label="Сервисы"><a href="../index.html">Главная</a><a href="max.html">MAX</a><a href="ub-cok.html">УБ ЦОК</a><a href="pos.html">ПОС</a></nav><h1>УБ ЦОК</h1><p>Раздел в разработке. Ожидаются исходные данные.</p></main></body></html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>УБ ЦОК — ИМЦ Статистика</title>
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/navigation.css">
+<link rel="stylesheet" href="../css/ub-cok.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body class="ub-page">
+<main class="wrap">
+  <header class="ub-header">
+    <div>
+      <div class="brand">ИМЦ Статистика</div>
+      <nav class="service-nav" aria-label="Сервисы">
+        <a href="../index.html">Главная</a><a href="max.html">MAX</a>
+        <a href="ub-cok.html" aria-current="page">УБ ЦОК</a><a href="pos.html">ПОС</a>
+      </nav>
+      <h1>Мониторинг использования УБ ЦОК</h1>
+    </div>
+    <section class="period-box" aria-labelledby="periodTitle">
+      <h2 id="periodTitle">Отчётный период</h2>
+      <div class="period-fields">
+        <div><label for="fromPeriod">Дата начала</label><input type="date" id="fromPeriod" disabled></div>
+        <div><label for="toPeriod">Дата окончания</label><input type="date" id="toPeriod" disabled></div>
+      </div>
+      <div id="periodNote" class="period-note" aria-live="polite"></div>
+    </section>
+  </header>
+  <p id="dataStatus" role="status">Загрузка данных…</p>
+  <div class="cards" id="dashboard" hidden>
+    <section class="card" id="schoolCard">
+      <div class="card-head">
+        <div><div class="ub-card-title">Выбранное учреждение</div><h2 id="selectedSchoolName">—</h2></div>
+        <div class="status" id="schoolStatus">—</div>
+      </div>
+      <div class="ub-metrics">
+        <div class="ub-metric"><span>Всего, чел.</span><strong id="schoolTotal">—</strong></div>
+        <div class="ub-metric"><span>Минимум (12%)</span><strong id="schoolMin">—</strong></div>
+        <div class="ub-metric"><span>Цель (15%)</span><strong id="schoolTarget">—</strong></div>
+        <div class="ub-metric"><span>Факт, чел.</span><strong id="schoolActual">—</strong></div>
+      </div>
+      <div class="ub-chart-heading"><h3>Количество пользователей</h3><div class="value" id="schoolValue">—</div></div>
+      <div class="chart-wrap"><canvas id="schoolChart" role="img" aria-label="Динамика количества пользователей выбранного учреждения"></canvas></div>
+      <div class="legend-note">
+        <span class="key"><i class="swatch"></i>Пользователи</span>
+        <span class="key"><i class="swatch dash"></i><span id="schoolMinLegend">Минимум</span></span>
+        <span class="key"><i class="swatch target"></i><span id="schoolTargetLegend">Цель</span></span>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>По всем учреждениям (ПКГО)</h2><div class="status" id="cityStatus">—</div></div>
+      <div class="ub-metrics ub-city-metrics">
+        <div class="ub-metric"><span>Образовательные организации</span><strong id="citySchools">—</strong><small>В отчётном периоде</small></div>
+        <div class="ub-metric"><span>Педагоги и обучающиеся</span><strong id="cityTotal">—</strong><small id="cityBreakdown">—</small></div>
+        <div class="ub-metric"><span>Целевое количество пользователей</span><strong id="cityTarget">—</strong><small>15% с округлением по учреждениям</small></div>
+        <div class="ub-metric"><span>Общий фактический показатель</span><strong id="cityRate">—</strong><small id="cityActual">—</small></div>
+      </div>
+      <div class="ub-chart-heading"><h3>Общий показатель по всем школам</h3><div class="value" id="cityValue">—</div></div>
+      <div class="chart-wrap"><canvas id="cityChart" role="img" aria-label="Динамика общего процента пользователей"></canvas></div>
+      <div class="legend-note">
+        <span class="key"><i class="swatch"></i>Динамика</span>
+        <span class="key"><i class="swatch dash"></i>Минимум (12%)</span>
+        <span class="key"><i class="swatch target"></i>Цель (15%)</span>
+      </div>
+    </section>
+  </div>
+  <section class="table-card" id="organizations" hidden>
+    <div class="table-head"><h2>Образовательные организации</h2><span class="hint" id="schoolCount"></span></div>
+    <div class="table-tools">
+      <input id="schoolSearch" type="search" placeholder="Поиск учреждения..." aria-label="Поиск учреждения">
+      <select id="schoolSort" aria-label="Сортировка">
+        <option value="number">По номеру школы</option><option value="name">По названию</option>
+        <option value="total">По численности</option><option value="actual">По факту, чел.</option><option value="rate">По факту, %</option>
+      </select>
+    </div>
+    <div class="ub-table-scroll"><table>
+      <thead><tr><th>Школа</th><th>Всего, чел.</th><th>Минимум</th><th>Цель</th><th>Факт, чел.</th><th>Факт, %</th></tr></thead>
+      <tbody id="schoolsBody"></tbody>
+    </table></div>
+    <div class="foot" id="tableNote"></div>
+  </section>
+  <p class="ub-disclaimer">Предварительные данные. Показатели могут быть скорректированы после актуализации исходной выгрузки.</p>
+</main>
+<script type="module" src="../js/modules/ub-cok.js"></script>
+</body>
+</html>
