@@ -23,7 +23,7 @@ const pointLabels = {
         const dataset = chart.data.datasets[0], meta = chart.getDatasetMeta(0);
         const {ctx} = chart;
         ctx.save();
-        ctx.font = '600 11px Segoe UI, Arial, sans-serif';
+        ctx.font = '700 12px Segoe UI, Arial, sans-serif';
         ctx.fillStyle = '#18233c';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'bottom';
@@ -33,7 +33,7 @@ const pointLabels = {
                 const label = chart.isPercentage ? pct(value) : fmt(value);
                 const halfWidth = ctx.measureText(label).width / 2;
                 const x = Math.max(halfWidth + 2, Math.min(chart.width - halfWidth - 2, point.x));
-                ctx.fillText(label, x, point.y - 8);
+                ctx.fillText(label, x, point.y - 9);
             }
         });
         ctx.restore();
@@ -63,8 +63,8 @@ function makeChart(canvas, percentage) {
                 }}
             },
             scales:{
-                x:{grid:{display:false},ticks:{autoSkip:true,maxTicksLimit:10,maxRotation:0,color:'#536177',font:{size:11}}},
-                y:{beginAtZero:true,suggestedMax:percentage?18:undefined,grid:{color:'#edf1f6'},ticks:{precision:0,color:'#536177',callback:v=>percentage?v+'%':v},title:{display:true,text:suffix,color:'#536177',font:{size:11}}}
+                x:{grid:{display:false},ticks:{autoSkip:true,maxTicksLimit:10,maxRotation:0,color:'#536177',font:{size:12}}},
+                y:{beginAtZero:true,suggestedMax:percentage?18:undefined,grace:percentage?0:'15%',grid:{color:'#edf1f6'},ticks:{precision:0,font:{size:12},color:'#536177',callback:v=>percentage?v+'%':v},title:{display:true,text:suffix,color:'#536177',font:{size:12}}}
             }
         }
     });
