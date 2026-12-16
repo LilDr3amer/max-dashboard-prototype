@@ -6,20 +6,20 @@
 <title>УБ ЦОК — ИМЦ Статистика</title>
 <link rel="stylesheet" href="../css/main.css">
 <link rel="stylesheet" href="../css/navigation.css">
+<link rel="stylesheet" href="../css/service-layout.css">
 <link rel="stylesheet" href="../css/ub-cok.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
-<body class="ub-page">
+<body class="service-page ub-page">
 <main class="wrap">
-  <div class="brand">ИМЦ Статистика</div>
-  <nav class="service-nav" aria-label="Сервисы">
-    <a href="../index.html">Главная</a><a href="max.html">MAX</a>
-    <a href="ub-cok.html" aria-current="page">УБ ЦОК</a><a href="pos.html">ПОС</a>
-  </nav>
-  <header>
-    <div>
+  <header class="service-header">
+    <div class="service-heading">
+      <div class="brand">ИМЦ Статистика</div>
+      <nav class="service-nav" aria-label="Сервисы">
+        <a href="../index.html">Главная</a><a href="max.html">MAX</a>
+        <a href="ub-cok.html" aria-current="page">УБ ЦОК</a><a href="pos.html">ПОС</a>
+      </nav>
       <h1>Мониторинг использования УБ ЦОК</h1>
-      <div class="sub">Динамика использования сервиса · данные из Excel</div>
     </div>
     <div class="period-box" role="group" aria-labelledby="periodTitle">
       <h2 id="periodTitle">Отчётный период</h2>
@@ -27,24 +27,23 @@
         <div><label for="fromPeriod">Дата начала</label><input type="date" id="fromPeriod" required disabled></div>
         <div><label for="toPeriod">Дата окончания</label><input type="date" id="toPeriod" required disabled></div>
       </div>
-      <div class="period-note">Данные предоставляются за отчётные периоды.</div>
-      <div id="periodNote" class="period-note period-result" aria-live="polite"></div>
+      <div id="periodNote" class="period-note" aria-live="polite"></div>
     </div>
   </header>
   <p id="dataStatus" role="status">Загрузка данных…</p>
   <div class="cards" id="dashboard" hidden>
     <section class="card" id="schoolCard">
       <div class="card-head">
-        <div><div class="ub-card-title">Выбранное учреждение</div><h2 id="selectedSchoolName">—</h2></div>
+        <div><div class="service-card-title">Выбранное учреждение</div><h2 id="selectedSchoolName">—</h2></div>
         <div class="status" id="schoolStatus">—</div>
       </div>
-      <div class="ub-metrics">
-        <div class="ub-metric"><span>Всего, чел.</span><strong id="schoolTotal">—</strong></div>
-        <div class="ub-metric"><span>Минимум (12%)</span><strong id="schoolMin">—</strong></div>
-        <div class="ub-metric"><span>Цель (15%)</span><strong id="schoolTarget">—</strong></div>
-        <div class="ub-metric"><span>Факт, чел.</span><strong id="schoolActual">—</strong></div>
+      <div class="service-metrics">
+        <div class="service-metric"><span>Всего, чел.</span><strong id="schoolTotal">—</strong></div>
+        <div class="service-metric"><span>Минимум (12%)</span><strong id="schoolMin">—</strong></div>
+        <div class="service-metric"><span>Цель (15%)</span><strong id="schoolTarget">—</strong></div>
+        <div class="service-metric"><span>Факт, чел.</span><strong id="schoolActual">—</strong></div>
       </div>
-      <div class="ub-chart-heading"><h3>Количество пользователей</h3><div class="value" id="schoolValue">—</div></div>
+      <div class="service-chart-heading"><h3>Количество пользователей</h3><div class="value" id="schoolValue">—</div></div>
       <div class="chart-wrap"><canvas id="schoolChart" role="img" aria-label="Динамика количества пользователей выбранного учреждения"></canvas></div>
       <div class="legend-note">
         <span class="key"><i class="swatch"></i>Пользователи</span>
@@ -54,13 +53,13 @@
     </section>
     <section class="card">
       <div class="card-head"><h2>По всем учреждениям (ПКГО)</h2><div class="status" id="cityStatus">—</div></div>
-      <div class="ub-metrics ub-city-metrics">
-        <div class="ub-metric"><span>Образовательные организации</span><strong id="citySchools">—</strong><small>В отчётном периоде</small></div>
-        <div class="ub-metric"><span>Педагоги и обучающиеся</span><strong id="cityTotal">—</strong><small id="cityBreakdown">—</small></div>
-        <div class="ub-metric"><span>Целевое количество пользователей</span><strong id="cityTarget">—</strong><small>15% с округлением по учреждениям</small></div>
-        <div class="ub-metric"><span>Общий фактический показатель</span><strong id="cityRate">—</strong><small id="cityActual">—</small></div>
+      <div class="service-metrics ub-city-metrics">
+        <div class="service-metric"><span>Образовательные организации</span><strong id="citySchools">—</strong><small>В отчётном периоде</small></div>
+        <div class="service-metric"><span>Педагоги и обучающиеся</span><strong id="cityTotal">—</strong><small id="cityBreakdown">—</small></div>
+        <div class="service-metric"><span>Целевое количество пользователей</span><strong id="cityTarget">—</strong><small>15% с округлением по учреждениям</small></div>
+        <div class="service-metric"><span>Общий фактический показатель</span><strong id="cityRate">—</strong><small id="cityActual">—</small></div>
       </div>
-      <div class="ub-chart-heading"><h3>Общий показатель по всем школам</h3><div class="value" id="cityValue">—</div></div>
+      <div class="service-chart-heading"><h3>Общий показатель по всем школам</h3><div class="value" id="cityValue">—</div></div>
       <div class="chart-wrap"><canvas id="cityChart" role="img" aria-label="Динамика общего процента пользователей"></canvas></div>
       <div class="legend-note">
         <span class="key"><i class="swatch"></i>Динамика</span>
@@ -70,16 +69,15 @@
     </section>
   </div>
   <section class="table-card" id="organizations" hidden>
-    <div class="table-head"><h2>Образовательные организации</h2><div class="hint">Нажмите на строку, чтобы посмотреть динамику школы</div></div>
+    <div class="table-head"><h2>Образовательные организации</h2><span id="schoolCount" class="hint"></span></div>
     <div class="table-tools">
       <input id="schoolSearch" type="search" placeholder="Поиск учреждения..." aria-label="Поиск учреждения">
       <select id="schoolSort" aria-label="Сортировка">
         <option value="number">По номеру школы</option><option value="name">По названию</option>
         <option value="total">По численности</option><option value="actual">По факту, чел.</option><option value="rate">По факту, %</option>
       </select>
-      <span id="schoolCount" class="hint"></span>
     </div>
-    <div class="ub-table-scroll"><table>
+    <div class="service-table-scroll"><table>
       <thead><tr><th>Школа</th><th>Всего, чел.</th><th>Минимум</th><th>Цель</th><th>Факт, чел.</th><th>Факт, %</th></tr></thead>
       <tbody id="schoolsBody"></tbody>
     </table></div>

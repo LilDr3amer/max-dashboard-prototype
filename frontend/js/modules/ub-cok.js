@@ -109,7 +109,7 @@ function render({rebuildTable=true}={}) {
     const periods=rangeData(), latest=periods.at(-1);
     const from=$('fromPeriod').value, to=$('toPeriod').value;
     set('periodNote', !from||!to||from>to ? 'Укажите корректный диапазон.' :
-        latest ? 'Отчётов: '+periods.length+' · Полный охват: '+dateLabel(periods[0].startDate)+' — '+dateLabel(latest.endDate)+'.' :
+        latest ? 'Отчётов: '+periods.length+' · '+dateLabel(periods[0].startDate)+' — '+dateLabel(latest.endDate)+'.' :
         'Нет отчётов за выбранные даты.');
     const names=Object.keys(latest?.schools ?? {}).sort(byNumber);
     if (latest && !names.includes(selectedSchool)) selectedSchool=names[0];

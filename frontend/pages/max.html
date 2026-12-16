@@ -6,44 +6,66 @@
 <title>MAX — ИМЦ Статистика</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <link rel="stylesheet" href="../css/main.css"><link rel="stylesheet" href="../css/navigation.css">
+<link rel="stylesheet" href="../css/service-layout.css">
 </head>
-<body>
-<div class="wrap"><div class="brand">ИМЦ Статистика</div><nav class="service-nav" aria-label="Сервисы"><a href="../index.html">Главная</a><a href="max.html">MAX</a><a href="ub-cok.html">УБ ЦОК</a><a href="pos.html">ПОС</a></nav>
-<header>
- <div><h1>Мониторинг активности пользователей MAX</h1><div class="sub">Динамика активности педагогов и обучающихся · данные из Excel</div></div>
- <div class="period-box" role="group" aria-labelledby="periodTitle">
-  <h2 id="periodTitle">Отчётный период</h2>
-  <div class="period-fields">
-   <div><label for="fromPeriod">Дата начала</label><input type="date" id="fromPeriod" required></div>
-   <div><label for="toPeriod">Дата окончания</label><input type="date" id="toPeriod" required></div>
-  </div>
-  <div class="period-note">Данные предоставляются за отчётные периоды.</div>
-  <div class="period-note period-result" id="periodNote" aria-live="polite"></div>
- </div>
-</header>
+<body class="service-page max-page">
+<main class="wrap">
+  <header class="service-header">
+    <div class="service-heading">
+      <div class="brand">ИМЦ Статистика</div>
+      <nav class="service-nav" aria-label="Сервисы">
+        <a href="../index.html">Главная</a><a href="max.html" aria-current="page">MAX</a>
+        <a href="ub-cok.html">УБ ЦОК</a><a href="pos.html">ПОС</a>
+      </nav>
+      <h1>Мониторинг активности пользователей MAX</h1>
+    </div>
+    <div class="period-box" role="group" aria-labelledby="periodTitle">
+      <h2 id="periodTitle">Отчётный период</h2>
+      <div class="period-fields">
+        <div><label for="fromPeriod">Дата начала</label><input type="date" id="fromPeriod" required></div>
+        <div><label for="toPeriod">Дата окончания</label><input type="date" id="toPeriod" required></div>
+      </div>
+      <div id="periodNote" class="period-note" aria-live="polite"></div>
+    </div>
+  </header>
 <p id="dataStatus" role="status"></p>
-<div class="selected-school"><div class="hint">Выбранное учреждение</div><h2 id="selectedSchoolName" aria-live="polite">—</h2></div>
 <div class="cards">
- <section class="card">
-  <div class="card-head"><div><div class="card-title">Активные педагоги</div><div class="value" id="teacherValue">—</div></div><div class="status" id="teacherStatus">—</div></div>
-  <div class="meta">Минимальный уровень — 60% · Целевой показатель — 75%</div>
-  <div class="chart-wrap"><canvas id="teacherChart"></canvas></div>
+ <section class="card" id="schoolCard">
+  <div class="card-head">
+    <div><div class="service-card-title">Выбранное учреждение</div><h2 id="selectedSchoolName" aria-live="polite">—</h2></div>
+    <div class="status" id="teacherStatus">—</div>
+  </div>
+  <div class="service-metrics three">
+    <div class="service-metric"><span>Минимум</span><strong>60%</strong></div>
+    <div class="service-metric"><span>Цель</span><strong>75%</strong></div>
+    <div class="service-metric"><span>Факт</span><strong id="teacherActual">—</strong></div>
+  </div>
+  <div class="service-chart-heading"><h3>Активные педагоги</h3><div class="value" id="teacherValue">—</div></div>
+  <div class="chart-wrap"><canvas id="teacherChart" role="img" aria-label="Динамика активности педагогов"></canvas></div>
   <div class="legend-note"><span class="key"><i class="swatch"></i>Динамика</span><span class="key"><i class="swatch dash"></i>Минимум 60%</span><span class="key"><i class="swatch target"></i>Цель 75%</span></div>
  </section>
  <section class="card">
-  <div class="card-head"><div><div class="card-title">Активные обучающиеся</div><div class="value" id="studentValue">—</div></div><div class="status" id="studentStatus">—</div></div>
-  <div class="meta">Минимальный уровень — 20% · Целевой показатель — 30%</div>
-  <div class="chart-wrap"><canvas id="studentChart"></canvas></div>
+  <div class="card-head">
+    <h2>Активность обучающихся</h2>
+    <div class="status" id="studentStatus">—</div>
+  </div>
+  <div class="service-metrics three">
+    <div class="service-metric"><span>Минимум</span><strong>20%</strong></div>
+    <div class="service-metric"><span>Цель</span><strong>30%</strong></div>
+    <div class="service-metric"><span>Факт</span><strong id="studentActual">—</strong></div>
+  </div>
+  <div class="service-chart-heading"><h3>Активные обучающиеся</h3><div class="value" id="studentValue">—</div></div>
+  <div class="chart-wrap"><canvas id="studentChart" role="img" aria-label="Динамика активности обучающихся"></canvas></div>
   <div class="legend-note"><span class="key"><i class="swatch"></i>Динамика</span><span class="key"><i class="swatch dash"></i>Минимум 20%</span><span class="key"><i class="swatch target"></i>Цель 30%</span></div>
  </section>
 </div>
 <section class="table-card">
- <div class="table-head"><h2>Образовательные организации</h2><div class="hint">Нажмите на строку, чтобы посмотреть динамику школы</div></div>
- <div class="table-tools"><input id="schoolSearch" type="search" placeholder="Поиск учреждения..." aria-label="Поиск учреждения"><select id="schoolSort" aria-label="Сортировка"><option value="number">По номеру школы</option><option value="name">По названию</option><option value="teachers">По педагогам</option><option value="students">По обучающимся</option></select><span id="schoolCount" class="hint"></span></div>
- <table><thead><tr><th>Образовательная организация</th><th style="text-align:right">Активные педагоги</th><th style="text-align:right">Активные обучающиеся</th><th style="text-align:right">Выбор</th></tr></thead><tbody id="schoolsBody"></tbody></table>
+ <div class="table-head"><h2>Образовательные организации</h2><span id="schoolCount" class="hint"></span></div>
+ <div class="table-tools"><input id="schoolSearch" type="search" placeholder="Поиск учреждения..." aria-label="Поиск учреждения"><select id="schoolSort" aria-label="Сортировка"><option value="number">По номеру школы</option><option value="name">По названию</option><option value="teachers">По педагогам</option><option value="students">По обучающимся</option></select></div>
+ <div class="service-table-scroll"><table><thead><tr><th>Образовательная организация</th><th style="text-align:right">Активные педагоги</th><th style="text-align:right">Активные обучающиеся</th><th style="text-align:right">Выбор</th></tr></thead><tbody id="schoolsBody"></tbody></table></div>
  <div class="foot">В таблице показаны значения за последний отчётный период выбранного диапазона. Источник: «5. Рейтинг_MAX_школы.xlsx».</div>
 </section>
 <div class="foot">Локальный прототип. Для отображения графиков требуется подключение к интернету для загрузки библиотеки Chart.js с CDN.</div>
-</div>
+</main>
 <script type="module" src="../js/modules/max.js"></script>
 </body></html>

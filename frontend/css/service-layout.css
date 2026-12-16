@@ -1,0 +1,68 @@
+/* Common compact layout for monitoring services. */
+.service-page .wrap{max-width:1600px;padding:20px 28px 24px}
+.service-page [hidden]{display:none!important}
+.service-header{display:grid;grid-template-columns:minmax(0,1fr) 390px;align-items:center;gap:20px;margin-bottom:13px}
+.service-heading{min-width:0}
+.service-header .brand{font-size:26px;margin-bottom:9px}
+.service-header h1{font-size:26px;margin:0;overflow-wrap:anywhere}
+.service-header .period-box{width:100%;padding:12px 15px;gap:7px}
+.service-header .period-box input{padding:6px 10px;border-radius:9px}
+.service-header .period-fields label{margin-bottom:3px}
+.service-header .period-note{font-size:11px;margin:0}
+.service-page .cards{gap:12px}
+.service-page .card{padding:13px 16px;border-radius:15px;display:flex;flex-direction:column;min-width:0}
+.service-page .card-head{min-height:56px;align-items:flex-start;margin-bottom:7px}
+.service-page .card-head h2{font-size:16px;margin:0;line-height:1.3;overflow-wrap:anywhere}
+.service-card-title{font-weight:700;font-size:13px;margin-bottom:4px}
+.service-page .status{margin:0;white-space:normal;text-align:center;flex-shrink:0;max-width:44%}
+.service-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-height:104px}
+.service-metrics.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.service-metric{border:1px solid #e9edf4;border-radius:9px;padding:7px 8px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+.service-metric span{font-size:12px;line-height:1.25;color:#48556a}
+.service-metric strong{font-size:23px;line-height:1.15;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.service-metric small{font-size:11px;line-height:1.25;color:#758196;overflow-wrap:anywhere}
+.service-chart-heading{border-top:1px solid var(--line);padding-top:8px;margin-top:7px}
+.service-chart-heading h3{font-size:16px;margin:0 0 1px}
+.service-page .value{font-size:28px}
+.service-page .chart-wrap{height:210px;min-width:0;margin-top:4px}
+.service-page .legend-note{gap:8px 14px;margin-top:6px;font-size:12px}
+.service-page .legend-note .swatch{flex-shrink:0}
+.service-page .table-card{padding:13px 16px;margin-top:12px;border-radius:15px}
+.service-page .table-head{margin-bottom:7px}
+.service-page .table-tools{margin-bottom:5px}
+.service-page .table-tools input,.service-page .table-tools select{padding:6px 10px;font-size:13px}
+.service-table-scroll{overflow:auto;max-height:325px;scrollbar-gutter:stable}
+.service-page table{min-width:620px}
+.service-page th{position:sticky;top:0;background:white;z-index:1}
+.service-page th,.service-page td{padding:7px 10px;font-size:13px}
+.service-page th:not(:first-child){text-align:right}
+.service-page .num{font-weight:500}
+.service-page tr.selected{background:#edf4ff}
+.service-page .foot{margin-top:8px}
+@media(min-width:851px){
+  @supports(grid-template-rows:subgrid){
+    .service-page .cards{grid-template-rows:repeat(5,auto);row-gap:0}
+    .service-page .cards>.card{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+  }
+}
+@media(max-width:1100px) and (min-width:851px){
+  .service-metrics:not(.three){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .service-page .card-head{min-height:65px}
+}
+@media(max-width:950px){.service-header{grid-template-columns:1fr;gap:12px;align-items:start}}
+@media(max-width:850px){
+  .service-page .wrap{padding:18px 14px}
+  .service-page .card-head{min-height:0}
+}
+@media(max-width:520px){
+  .service-header h1{font-size:22px}
+  .service-metrics:not(.three){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .service-metric strong{font-size:20px}
+  .service-page .chart-wrap{height:215px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .service-page .service-nav a,.service-page .status{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+}
+@media(prefers-reduced-motion:reduce){
+  .service-page tbody tr,.service-page .service-nav a,.service-page .status{transition:none}
+}
