@@ -1,12 +1,8 @@
 /* Only the UB COK page: the MAX design remains unchanged. */
-.ub-page{--bg:#eff3fb;--text:#18233c}
 .ub-page .wrap{max-width:1600px;padding:20px 28px 24px}
 .ub-page [hidden]{display:none!important}
 .ub-header{align-items:center;margin-bottom:13px}
 .ub-header .brand{margin-bottom:9px;font-size:26px}
-.ub-header .service-nav{gap:8px;margin-bottom:12px}
-.ub-header .service-nav a{border-radius:22px;padding:7px 20px;font-size:14px}
-.ub-header .service-nav a[aria-current=page]{background:#dce7fb;color:#18233c;font-weight:700;border-color:#dce7fb}
 .ub-header h1{margin:0;font-size:26px}
 .ub-header .period-box{padding:12px 15px;gap:7px;flex-basis:390px;width:390px}
 .ub-header .period-box input{padding:6px 10px;border-radius:9px}
@@ -14,7 +10,7 @@
 .ub-header .period-note{font-size:11px;margin:0}
 .ub-page .cards{gap:12px}
 .ub-page .card{padding:13px 16px;border-radius:15px;display:flex;flex-direction:column}
-.ub-page .card-head{min-height:40px;align-items:flex-start;margin-bottom:7px}
+.ub-page .card-head{min-height:56px;align-items:flex-start;margin-bottom:7px}
 .ub-page .card-head h2{font-size:16px;margin:0;line-height:1.3;overflow-wrap:anywhere}
 .ub-card-title{font-weight:700;font-size:13px;margin-bottom:4px}
 .ub-page .status{margin:0;white-space:normal;text-align:center;flex-shrink:0;max-width:44%}
@@ -33,20 +29,20 @@
 .ub-page .table-head{margin-bottom:7px}
 .ub-page .table-tools{margin-bottom:5px}
 .ub-page .table-tools input,.ub-page .table-tools select{padding:6px 10px;font-size:13px}
-.ub-table-scroll{overflow:auto;max-height:325px}
+.ub-table-scroll{overflow:auto;max-height:325px;scrollbar-gutter:stable}
 .ub-page table{min-width:620px}
 .ub-page th{position:sticky;top:0;background:white;z-index:1}
 .ub-page th,.ub-page td{padding:7px 10px;font-size:13px}
 .ub-page th:not(:first-child){text-align:right}
 .ub-page .num{font-weight:500}
-.ub-page tr.selected{background:#e0eafb}
+.ub-page tr.selected{background:#edf4ff}
 .ub-page td button{font:inherit;color:inherit;font-weight:600;border:0;background:none;padding:0;cursor:pointer;text-align:left}
 .ub-page td button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .ub-page .foot{margin-top:8px}
 .ub-disclaimer{font-size:12px;font-style:italic;color:#687487;margin:11px 0 0}
 @media(max-width:1100px){.ub-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ub-page .card-head{min-height:65px}}
 @media(max-width:850px){.ub-header{align-items:stretch}.ub-header .period-box{width:100%;flex-basis:auto}.ub-page .wrap{padding:18px 14px}.ub-page .card-head{min-height:0}.ub-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:520px){.ub-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ub-header h1{font-size:22px}.ub-header .service-nav a{padding:7px 12px}.ub-page .chart-wrap{height:215px}}
+@media(max-width:520px){.ub-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ub-header h1{font-size:22px}.ub-page .chart-wrap{height:215px}}
 
 /* Shared rows keep headers, KPI cards, chart headings and plots aligned.
    On small screens each card returns to its own natural height. */
@@ -57,3 +53,10 @@
   }
 }
 .ub-page .legend-note .swatch{flex-shrink:0}
+
+@media (prefers-reduced-motion:no-preference){
+  .ub-header .service-nav a,.ub-page .status{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+}
+@media (prefers-reduced-motion:reduce){
+  .ub-page tbody tr,.ub-header .service-nav a,.ub-page .status{transition:none}
+}

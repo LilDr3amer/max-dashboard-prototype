@@ -14,6 +14,7 @@ const set = (id, value) => { $(id).textContent = value; };
 
 let DB, selectedSchool, schoolChart, cityChart;
 let minPercent, targetPercent;
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Numbers above the blue line, as in the agreed layout.
 const pointLabels = {
@@ -46,13 +47,13 @@ function makeChart(canvas, percentage) {
         type:'line',
         plugins:[pointLabels],
         data:{labels:[], datasets:[
-            {label:percentage ? 'Динамика' : 'Пользователи', data:[], borderColor:'#2780db', backgroundColor:'rgba(39,128,219,.12)', borderWidth:2.5, pointRadius:3.5, pointHoverRadius:5, fill:true, tension:0, spanGaps:false},
+            {label:percentage ? 'Динамика' : 'Пользователи', data:[], borderColor:'#2780db', backgroundColor:'rgba(39,128,219,.12)', borderWidth:2.5, pointRadius:3.5, pointHoverRadius:5, fill:true, tension:.25, spanGaps:false},
             {label:'Минимум', data:[], borderColor:'#e05252', borderDash:[6,4], borderWidth:1.6, pointRadius:0, fill:false, tension:0},
             {label:'Цель', data:[], borderColor:'#32a852', borderDash:[6,4], borderWidth:1.6, pointRadius:0, fill:false, tension:0}
         ]},
         options:{
             responsive:true, maintainAspectRatio:false,
-            animation:false, layout:{padding:{top:18,right:8}},
+            animation:motionPreference.matches ? false : {duration:650,easing:'easeOutQuart'}, layout:{padding:{top:18,right:8}},
             interaction:{mode:'index',intersect:false},
             plugins:{
                 legend:{display:false},
@@ -91,6 +92,10 @@ function rangeData() {
 
 function updateChart(chart, periods, actual, minimum, target) {
     if (!chart) return;
+    const signature=JSON.stringify([periods.map(p=>[p.startDate,p.endDate,p.complete]),actual,minimum,target]);
+    if (chart.ubSignature===signature) return;
+    chart.ubSignature=signature;
+    chart.options.animation=motionPreference.matches ? false : {duration:650,easing:'easeOutQuart'};
     chart.reportPeriods=periods.map(periodLabel);
     chart.incomplete=periods.map(p=>!p.complete);
     chart.data.labels=periods.map(p=>shortDate(p.endDate));
@@ -100,7 +105,7 @@ function updateChart(chart, periods, actual, minimum, target) {
     chart.update();
 }
 
-function render() {
+function render({rebuildTable=true}={}) {
     const periods=rangeData(), latest=periods.at(-1);
     const from=$('fromPeriod').value, to=$('toPeriod').value;
     set('periodNote', !from||!to||from>to ? 'Укажите корректный диапазон.' :
@@ -129,7 +134,16 @@ function render() {
     set('cityActual',latest?fmt(latest.actual)+' пользователей · '+periodLabel(latest)+(latest.complete?'':' · неполные данные'):'—');
     setStatus('cityStatus',latest?.rate,minPercent,targetPercent,latest?.complete);
     updateChart(cityChart,periods,periods.map(p=>p.rate),periods.map(()=>minPercent),periods.map(()=>targetPercent));
-    renderTable(periods);
+    if (rebuildTable) renderTable(periods);
+    else syncSelectedRow();
+}
+
+function syncSelectedRow() {
+    for (const row of $('schoolsBody').rows) {
+        const active=row.dataset.school===selectedSchool;
+        row.classList.toggle('selected',active);
+        row.querySelector('button')?.setAttribute('aria-pressed',String(active));
+    }
 }
 
 function renderTable(periods) {
@@ -157,6 +171,7 @@ function renderTable(periods) {
     }
     for (const name of names) {
         const school=latest.schools[name], row=body.insertRow(), nameCell=row.insertCell(), button=document.createElement('button');
+        row.dataset.school=name;
         button.type='button';button.textContent=name;
         button.setAttribute('aria-pressed',String(name===selectedSchool));
         nameCell.append(button);
@@ -164,8 +179,11 @@ function renderTable(periods) {
         const vals=[fmt(school.total),fmt(school.minimum),fmt(school.target),fmt(latest.values[name]),pct(rateFor(latest,name))];
         for (const val of vals) {const td=row.insertCell();td.className='num';td.textContent=val;}
         row.addEventListener('click',()=>{
-            selectedSchool=name;render();
-            $('schoolCard').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+            if (selectedSchool!==name) {
+                selectedSchool=name;
+                render({rebuildTable:false});
+            }
+            $('schoolCard').scrollIntoView({block:'start',behavior:motionPreference.matches?'auto':'smooth'});
         });
     }
 }
