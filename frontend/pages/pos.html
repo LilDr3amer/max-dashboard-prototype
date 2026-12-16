@@ -1,1 +1,80 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ПОС — ИМЦ Статистика</title><link rel="stylesheet" href="../css/main.css"><link rel="stylesheet" href="../css/navigation.css"></head><body><main class="wrap"><div class="brand">ИМЦ Статистика</div><nav class="service-nav" aria-label="Сервисы"><a href="../index.html">Главная</a><a href="max.html">MAX</a><a href="ub-cok.html">УБ ЦОК</a><a href="pos.html">ПОС</a></nav><h1>ПОС</h1><p>Раздел в разработке. Ожидаются исходные данные.</p></main></body></html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПОС — ИМЦ Статистика</title>
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/navigation.css">
+<link rel="stylesheet" href="../css/service-layout.css">
+<link rel="stylesheet" href="../css/pos.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body class="service-page pos-page">
+<main class="wrap">
+  <header class="service-header">
+    <div class="service-heading">
+      <div class="brand">ИМЦ Статистика</div>
+      <nav class="service-nav" aria-label="Сервисы">
+        <a href="../index.html">Главная</a><a href="max.html">MAX</a>
+        <a href="ub-cok.html">УБ ЦОК</a><a href="pos.html" aria-current="page">ПОС</a>
+      </nav>
+      <h1>Мониторинг обращений граждан — ПОС</h1>
+    </div>
+    <div class="period-box" role="group" aria-labelledby="periodTitle">
+      <h2 id="periodTitle">Отчётный период</h2>
+      <div class="period-fields">
+        <div><label for="fromPeriod">Дата начала</label><input type="date" id="fromPeriod" required disabled aria-describedby="periodNote periodError"></div>
+        <div><label for="toPeriod">Дата окончания</label><input type="date" id="toPeriod" required disabled aria-describedby="periodNote periodError"></div>
+      </div>
+      <div id="periodNote" class="period-note">Фильтрация по дате подачи обращения</div>
+    </div>
+  </header>
+  <div id="periodError" class="pos-period-error" role="alert" hidden></div>
+  <p id="dataStatus" role="status">Загрузка данных…</p>
+  <section class="card pos-overview" id="dashboard" hidden aria-labelledby="overviewTitle">
+    <h2 id="overviewTitle">Общая статистика по всем учреждениям</h2>
+    <div class="pos-overview-grid">
+      <div class="pos-plot">
+        <canvas id="posChart" role="img" aria-label="Доли согласованных обращений и ответов с замечаниями"></canvas>
+        <div class="pos-center"><strong id="centerTotal">—</strong><span>обращений</span></div>
+      </div>
+      <div class="pos-stats">
+        <div class="pos-kpi"><div class="pos-kpi-title">Всего обращений</div><strong id="totalValue">—</strong></div>
+        <div class="pos-kpi"><div class="pos-kpi-title"><i class="pos-dot approved"></i>Согласовано с УО</div><strong id="approvedValue">—</strong><span id="approvedNote" class="hint"></span></div>
+        <div class="pos-kpi"><div class="pos-kpi-title"><i class="pos-dot remarks"></i>Ответы с замечаниями</div><strong id="remarksValue">—</strong><span id="remarksNote" class="hint"></span></div>
+        <p class="pos-legend-note">Внешнее кольцо — согласование с УО, внутреннее — корректность ответа. Доли считаются от общего числа обращений за период.</p>
+      </div>
+    </div>
+  </section>
+  <section class="table-card" id="registry" hidden aria-labelledby="registryTitle">
+    <div class="table-head"><h2 id="registryTitle">Реестр обращений</h2><span id="resultCount" class="hint" aria-live="polite"></span></div>
+    <div class="table-tools">
+      <input id="appealSearch" type="search" placeholder="Поиск учреждения или обращения..." aria-label="Поиск учреждения или номера обращения">
+      <select id="appealFilter" aria-label="Фильтр обращений">
+        <option value="all">Все обращения</option>
+        <optgroup label="Согласование с УО">
+          <option value="approved">Согласовано с УО</option>
+          <option value="not-approved">Не согласовано с УО</option>
+          <option value="approval-unknown">Нет данных о согласовании</option>
+        </optgroup>
+        <optgroup label="Корректность ответа">
+          <option value="remarks">С замечаниями</option>
+          <option value="correct">Без замечаний</option>
+          <option value="correctness-unknown">Нет данных о корректности</option>
+        </optgroup>
+        <optgroup id="statusOptions" label="Статус"></optgroup>
+      </select>
+    </div>
+    <div class="pos-table-scroll">
+      <table class="pos-table">
+        <thead><tr><th>Организация / № обращения</th><th>Срок ответа</th><th>Детали</th></tr></thead>
+        <tbody id="appealsBody"></tbody>
+      </table>
+    </div>
+    <div class="foot">Поиск и фильтры реестра не меняют общую статистику за выбранный период.</div>
+  </section>
+</main>
+<script type="module" src="../js/modules/pos.js"></script>
+</body>
+</html>
