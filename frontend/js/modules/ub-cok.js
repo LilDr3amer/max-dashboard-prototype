@@ -41,11 +41,36 @@ const pointLabels = {
     }
 };
 
+// Chart.js has no segment to draw when a dataset contains a single point.
+const singlePeriodThresholds = {
+    id:'ubSinglePeriodThresholds',
+    beforeDatasetsDraw(chart) {
+        if (chart.data.labels.length !== 1) return;
+        const {ctx,chartArea:area,scales:{y}}=chart;
+        if (!area || !y) return;
+        ctx.save();
+        for (const index of [1,2]) {
+            const dataset=chart.data.datasets[index], value=dataset.data[0];
+            if (value==null || !chart.isDatasetVisible(index)) continue;
+            const position=y.getPixelForValue(value);
+            if (position<area.top || position>area.bottom) continue;
+            ctx.strokeStyle=dataset.borderColor;
+            ctx.lineWidth=dataset.borderWidth;
+            ctx.setLineDash(dataset.borderDash);
+            ctx.beginPath();
+            ctx.moveTo(area.left,position);
+            ctx.lineTo(area.right,position);
+            ctx.stroke();
+        }
+        ctx.restore();
+    }
+};
+
 function makeChart(canvas, percentage) {
     const suffix = percentage ? 'Доля, %' : 'Количество, чел.';
     const chart = new Chart($(canvas), {
         type:'line',
-        plugins:[pointLabels],
+        plugins:[singlePeriodThresholds,pointLabels],
         data:{labels:[], datasets:[
             {label:percentage ? 'Динамика' : 'Пользователи', data:[], borderColor:'#2780db', backgroundColor:'rgba(39,128,219,.12)', borderWidth:2.5, pointRadius:3.5, pointHoverRadius:5, fill:true, tension:.25, spanGaps:false},
             {label:'Минимум', data:[], borderColor:'#e05252', borderDash:[6,4], borderWidth:1.6, pointRadius:0, fill:false, tension:0},
@@ -98,6 +123,7 @@ function updateChart(chart, periods, actual, minimum, target) {
     chart.options.animation=motionPreference.matches ? false : {duration:650,easing:'easeOutQuart'};
     chart.reportPeriods=periods.map(periodLabel);
     chart.incomplete=periods.map(p=>!p.complete);
+    chart.options.scales.x.offset=periods.length===1;
     chart.data.labels=periods.map(p=>shortDate(p.endDate));
     chart.data.datasets[0].data=actual;
     chart.data.datasets[1].data=minimum;
@@ -108,7 +134,14 @@ function updateChart(chart, periods, actual, minimum, target) {
 function render({rebuildTable=true}={}) {
     const periods=rangeData(), latest=periods.at(-1);
     const from=$('fromPeriod').value, to=$('toPeriod').value;
-    set('periodNote', !from||!to||from>to ? 'Укажите корректный диапазон.' :
+    const invalid=!from||!to||from>to;
+    $('periodNote').classList.toggle('period-invalid',invalid);
+    for (const id of ['fromPeriod','toPeriod']) {
+        $(id).setAttribute('aria-invalid',String(invalid));
+    }
+    $('periodError').hidden=!invalid;
+    set('periodError',invalid ? (!from||!to ? 'Укажите дату начала и дату окончания, чтобы отобразить данные.' : 'Дата начала не может быть позже даты окончания. Исправьте отчётный период, чтобы отобразить данные.') : '');
+    set('periodNote', invalid ? 'Некорректный диапазон дат.' :
         latest ? 'Отчётов: '+periods.length+' · '+dateLabel(periods[0].startDate)+' — '+dateLabel(latest.endDate)+'.' :
         'Нет отчётов за выбранные даты.');
     const names=Object.keys(latest?.schools ?? {}).sort(byNumber);

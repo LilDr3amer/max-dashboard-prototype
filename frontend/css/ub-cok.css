@@ -3,3 +3,8 @@
 .ub-page td button{font:inherit;color:inherit;font-weight:600;border:0;background:none;padding:0;cursor:pointer;text-align:left}
 .ub-page td button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .ub-disclaimer{font-size:12px;font-style:italic;color:#687487;margin:11px 0 0}
+
+/* Validation feedback appears only when the date range is invalid. */
+.ub-page .period-box input[aria-invalid="true"]{border-color:#d64b4b;background:#fff7f7}
+.ub-page .period-box .period-invalid{color:#b42323;font-size:12px;font-weight:700}
+.ub-period-error{margin:0 0 12px;padding:12px 16px;border:1px solid #f2b7b7;border-left:4px solid #d64b4b;border-radius:10px;background:#fff0f0;color:#a62929;font-size:14px;font-weight:600;line-height:1.4}

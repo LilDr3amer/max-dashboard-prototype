@@ -33,8 +33,11 @@ def period_bounds(label, year, previous_start=None):
     sd, sm, sy, ed, em, ey = match.groups()
     start_year = int(sy) if sy else (int(ey) - (int(sm) > int(em)) if ey else year)
     start = date(start_year, int(sm), int(sd))
-    if not sy and not ey and previous_start and start < previous_start:
-        start = date(start_year + 1, int(sm), int(sd))
+    if previous_start and start < previous_start:
+        if not sy and not ey and previous_start.month == 12 and int(sm) == 1:
+            start = date(start_year + 1, int(sm), int(sd))
+        else:
+            raise ValueError(f"Нарушен порядок отчётных периодов: {label}. Укажите даты в хронологическом порядке.")
     end = date(int(ey) if ey else start.year + (int(em) < int(sm)), int(em), int(ed))
     if (end - start).days != 6:
         raise ValueError(f"Ожидался недельный период: {label}")

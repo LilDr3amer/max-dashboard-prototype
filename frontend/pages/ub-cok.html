@@ -24,12 +24,13 @@
     <div class="period-box" role="group" aria-labelledby="periodTitle">
       <h2 id="periodTitle">Отчётный период</h2>
       <div class="period-fields">
-        <div><label for="fromPeriod">Дата начала</label><input type="date" id="fromPeriod" required disabled></div>
-        <div><label for="toPeriod">Дата окончания</label><input type="date" id="toPeriod" required disabled></div>
+        <div><label for="fromPeriod">Дата начала</label><input type="date" id="fromPeriod" required disabled aria-describedby="periodNote periodError"></div>
+        <div><label for="toPeriod">Дата окончания</label><input type="date" id="toPeriod" required disabled aria-describedby="periodNote periodError"></div>
       </div>
       <div id="periodNote" class="period-note" aria-live="polite"></div>
     </div>
   </header>
+  <div id="periodError" class="ub-period-error" role="alert" hidden></div>
   <p id="dataStatus" role="status">Загрузка данных…</p>
   <div class="cards" id="dashboard" hidden>
     <section class="card" id="schoolCard">
