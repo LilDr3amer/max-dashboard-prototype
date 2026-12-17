@@ -7,6 +7,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <link rel="stylesheet" href="../css/main.css"><link rel="stylesheet" href="../css/navigation.css">
 <link rel="stylesheet" href="../css/service-layout.css">
+<link rel="stylesheet" href="../css/max.css">
 </head>
 <body class="service-page max-page">
 <main class="wrap">
@@ -22,43 +23,61 @@
     <div class="period-box" role="group" aria-labelledby="periodTitle">
       <h2 id="periodTitle">Отчётный период</h2>
       <div class="period-fields">
-        <div><label for="fromPeriod">Дата начала</label><input type="date" id="fromPeriod" required></div>
-        <div><label for="toPeriod">Дата окончания</label><input type="date" id="toPeriod" required></div>
+        <div><label for="fromPeriod">Дата начала</label><input type="date" id="fromPeriod" required aria-describedby="periodNote periodError"></div>
+        <div><label for="toPeriod">Дата окончания</label><input type="date" id="toPeriod" required aria-describedby="periodNote periodError"></div>
       </div>
       <div id="periodNote" class="period-note" aria-live="polite"></div>
     </div>
   </header>
-<p id="dataStatus" role="status"></p>
-<div class="cards">
- <section class="card" id="schoolCard">
-  <div class="card-head">
-    <div><div class="service-card-title">Выбранное учреждение</div><h2 id="selectedSchoolName" aria-live="polite">—</h2></div>
-    <div class="status" id="teacherStatus">—</div>
+<div id="periodError" class="max-period-error" role="alert" hidden></div>
+<p id="dataStatus" role="status">Загрузка данных…</p>
+<div class="max-comparison" id="schoolCard">
+ <div class="max-column-heading max-school-heading">
+  <div class="hint">Выбранное учреждение</div>
+  <h2 id="selectedSchoolName" aria-live="polite">—</h2>
+ </div>
+ <div class="max-column-heading max-city-heading">
+  <div class="hint">Средние показатели по учреждениям</div>
+  <h2>По всем учреждениям (ПКГО)</h2>
+ </div>
+ <section class="card max-chart-card max-school-teachers" aria-labelledby="teacherTitle">
+  <div class="max-chart-head">
+   <div><h3 id="teacherTitle">Активные педагоги</h3><div class="value" id="teacherValue">—</div></div>
+   <div class="status" id="teacherStatus">—</div>
   </div>
-  <div class="service-metrics three">
-    <div class="service-metric"><span>Минимум</span><strong>60%</strong></div>
-    <div class="service-metric"><span>Цель</span><strong>75%</strong></div>
-    <div class="service-metric"><span>Факт</span><strong id="teacherActual">—</strong></div>
-  </div>
-  <div class="service-chart-heading"><h3>Активные педагоги</h3><div class="value" id="teacherValue">—</div></div>
-  <div class="chart-wrap"><canvas id="teacherChart" role="img" aria-label="Динамика активности педагогов"></canvas></div>
+  <div class="max-coverage hint" aria-hidden="true"></div>
+  <div class="chart-wrap"><canvas id="teacherChart" role="img" aria-label="Активные педагоги — выбранное учреждение"></canvas></div>
   <div class="legend-note"><span class="key"><i class="swatch"></i>Динамика</span><span class="key"><i class="swatch dash"></i>Минимум 60%</span><span class="key"><i class="swatch target"></i>Цель 75%</span></div>
  </section>
- <section class="card">
-  <div class="card-head">
-    <h2>Активность обучающихся</h2>
-    <div class="status" id="studentStatus">—</div>
+ <section class="card max-chart-card max-city-teachers" aria-labelledby="cityTeacherTitle">
+  <div class="max-chart-head">
+   <div><h3 id="cityTeacherTitle">Активные педагоги</h3><div class="value" id="cityTeacherValue">—</div></div>
+   <div class="status" id="cityTeacherStatus">—</div>
   </div>
-  <div class="service-metrics three">
-    <div class="service-metric"><span>Минимум</span><strong>20%</strong></div>
-    <div class="service-metric"><span>Цель</span><strong>30%</strong></div>
-    <div class="service-metric"><span>Факт</span><strong id="studentActual">—</strong></div>
+  <div class="max-coverage hint" id="cityTeacherCoverage">—</div>
+  <div class="chart-wrap"><canvas id="cityTeacherChart" role="img" aria-label="Активные педагоги — среднее по учреждениям ПКГО"></canvas></div>
+  <div class="legend-note"><span class="key"><i class="swatch"></i>Динамика</span><span class="key"><i class="swatch dash"></i>Минимум 60%</span><span class="key"><i class="swatch target"></i>Цель 75%</span></div>
+ </section>
+ <section class="card max-chart-card max-school-students" aria-labelledby="studentTitle">
+  <div class="max-chart-head">
+   <div><h3 id="studentTitle">Активные обучающиеся</h3><div class="value" id="studentValue">—</div></div>
+   <div class="status" id="studentStatus">—</div>
   </div>
-  <div class="service-chart-heading"><h3>Активные обучающиеся</h3><div class="value" id="studentValue">—</div></div>
-  <div class="chart-wrap"><canvas id="studentChart" role="img" aria-label="Динамика активности обучающихся"></canvas></div>
+  <div class="max-coverage hint" aria-hidden="true"></div>
+  <div class="chart-wrap"><canvas id="studentChart" role="img" aria-label="Активные обучающиеся — выбранное учреждение"></canvas></div>
+  <div class="legend-note"><span class="key"><i class="swatch"></i>Динамика</span><span class="key"><i class="swatch dash"></i>Минимум 20%</span><span class="key"><i class="swatch target"></i>Цель 30%</span></div>
+ </section>
+ <section class="card max-chart-card max-city-students" aria-labelledby="cityStudentTitle">
+  <div class="max-chart-head">
+   <div><h3 id="cityStudentTitle">Активные обучающиеся</h3><div class="value" id="cityStudentValue">—</div></div>
+   <div class="status" id="cityStudentStatus">—</div>
+  </div>
+  <div class="max-coverage hint" id="cityStudentCoverage">—</div>
+  <div class="chart-wrap"><canvas id="cityStudentChart" role="img" aria-label="Активные обучающиеся — среднее по учреждениям ПКГО"></canvas></div>
   <div class="legend-note"><span class="key"><i class="swatch"></i>Динамика</span><span class="key"><i class="swatch dash"></i>Минимум 20%</span><span class="key"><i class="swatch target"></i>Цель 30%</span></div>
  </section>
 </div>
+<p class="max-method hint">ПКГО: среднее арифметическое процентов по учреждениям за каждый отчётный период, без учёта численности. Пропуски исключаются, нулевые значения учитываются.</p>
 <section class="table-card">
  <div class="table-head"><h2>Образовательные организации</h2><span id="schoolCount" class="hint"></span></div>
  <div class="table-tools"><input id="schoolSearch" type="search" placeholder="Поиск учреждения..." aria-label="Поиск учреждения"><select id="schoolSort" aria-label="Сортировка"><option value="number">По номеру школы</option><option value="name">По названию</option><option value="teachers">По педагогам</option><option value="students">По обучающимся</option></select></div>

@@ -1,0 +1,29 @@
+/* Comparative Sferum layout: aligned school and city charts. */
+.max-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-template-areas:"school city" "st ct" "ss cs";scroll-margin-top:16px}
+.max-school-heading{grid-area:school}
+.max-city-heading{grid-area:city}
+.max-school-teachers{grid-area:st}
+.max-city-teachers{grid-area:ct}
+.max-school-students{grid-area:ss}
+.max-city-students{grid-area:cs}
+.max-column-heading{min-width:0;padding:0 1px;align-self:end}
+.max-column-heading h2{font-size:17px;margin:4px 0 0;line-height:1.35;overflow-wrap:anywhere}
+.max-page .max-chart-card{padding:13px 16px}
+.max-chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.max-chart-head h3{font-size:14px;font-weight:500;color:#596579;margin:0 0 4px}
+.max-chart-head .value{font-size:27px;font-variant-numeric:tabular-nums;line-height:1.2}
+.max-coverage{min-height:17px;margin:3px 0 0;line-height:1.4}
+.max-page .max-chart-card .chart-wrap{height:190px;margin-top:3px}
+.max-method{margin:8px 2px 0;line-height:1.4}
+.max-page .max-open-school{font:inherit;font-size:12px;cursor:pointer;border:1px solid transparent}
+.max-page .max-open-school:hover{border-color:#aac5ec}
+.max-page .max-open-school:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.max-page .period-box input[aria-invalid=true]{border-color:#d64b4b;background:#fff7f7}
+.max-page .period-box .period-invalid{font-size:12px;color:#a62929;font-weight:700}
+.max-period-error{margin:0 0 12px;padding:12px 16px;border:1px solid #f2b7b7;border-left:4px solid #d64b4b;border-radius:10px;background:#fff0f0;color:#a62929;font-size:14px;font-weight:600;line-height:1.4}
+@media(max-width:720px){
+ .max-comparison{grid-template-columns:minmax(0,1fr);grid-template-areas:"school" "st" "ss" "city" "ct" "cs"}
+ .max-city-heading{margin-top:6px}
+ .max-page .max-chart-card .chart-wrap{height:200px}
+ .max-school-teachers .max-coverage,.max-school-students .max-coverage{display:none}
+}
