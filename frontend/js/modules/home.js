@@ -24,7 +24,7 @@ function bar(id,value) {
 function renderMax(data) {
     const p=latest(data.periods);
     const schools=new Set([...Object.keys(p.teachers),...Object.keys(p.students)]);
-    if (!schools.size) throw new Error('Нет учреждений MAX');
+    if (!schools.size) throw new Error('Нет учреждений Сферум');
     for (const [metric,prefix] of [['teachers','maxTeachers'],['students','maxStudents']]) {
         const result=average(p[metric]);
         set(prefix,percent(result.value));

@@ -6,7 +6,7 @@ try {
  if(!DB.schools?.length||!DB.periods?.length)throw new Error('Empty data');
  document.getElementById('dataStatus').hidden=true;
 } catch(error) {
- document.getElementById('dataStatus').textContent='Нет локальных данных MAX. Выполните python scripts/import_max.py и обновите страницу.';
+ document.getElementById('dataStatus').textContent='Нет локальных данных Сферум. Выполните python scripts/import_max.py и обновите страницу.';
  throw error;
 }
 const MIN_T=60, TARGET_T=75, MIN_S=20, TARGET_S=30;
