@@ -88,21 +88,22 @@ function renderRegistry() {
     set('resultCount','Найдено: '+rows.length+' из '+periodRows.length);
     const body=$('appealsBody');body.replaceChildren();
     if (!rows.length) {
-        const tr=body.insertRow(),td=tr.insertCell();td.colSpan=3;td.className='pos-empty';
+        const tr=body.insertRow(),td=tr.insertCell();td.colSpan=4;td.className='pos-empty';
         td.textContent=$('periodError').hidden===false?'Исправьте отчётный период.':
             periodRows.length?'Обращения не найдены.':'Нет обращений за выбранный период.';
         return;
     }
     for (const record of rows) {
-        const tr=body.insertRow(),label=tr.insertCell(),due=tr.insertCell(),action=tr.insertCell();
+        const tr=body.insertRow(),label=tr.insertCell(),due=tr.insertCell(),status=tr.insertCell(),action=tr.insertCell();
         const org=document.createElement('span'),id=document.createElement('span');
         org.className='pos-org';org.textContent=record.organization;
         id.className='pos-number';id.textContent='№ '+record.id;label.append(org,id);
         due.textContent=formatDate(record.deadline);
+        status.className='pos-status';status.textContent=record.status?.trim()||'Нет данных';
         const button=document.createElement('button');button.type='button';button.className='pos-open';
         button.setAttribute('aria-controls','detail-'+record.id);action.append(button);
         const detailRow=body.insertRow();detailRow.className='pos-detail-row';detailRow.id='detail-'+record.id;
-        const cell=detailRow.insertCell();cell.colSpan=3;
+        const cell=detailRow.insertCell();cell.colSpan=4;
         const detail=document.createElement('div'),heading=document.createElement('h3'),fields=document.createElement('dl');
         detail.className='pos-details';heading.textContent='Обращение № '+record.id;fields.className='pos-fields';
         createField(fields,'Дата подачи',formatDate(record.submitted));

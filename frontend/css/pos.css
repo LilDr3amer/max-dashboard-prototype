@@ -14,7 +14,10 @@
 .pos-dot.approved{background:#32a852}.pos-dot.remarks{background:#e05252}
 .pos-legend-note{grid-column:1/-1;color:var(--muted);font-size:12px;margin:0;line-height:1.5}
 .pos-page .pos-table-scroll{overflow:auto;max-height:490px;scrollbar-gutter:stable}
-.pos-page .pos-table th:nth-child(2),.pos-page .pos-table td:nth-child(2){text-align:left;width:22%}
+.pos-page .pos-table{min-width:700px}
+.pos-page .pos-table th:nth-child(2),.pos-page .pos-table td:nth-child(2){text-align:left;width:17%;white-space:nowrap}
+.pos-page .pos-table th:nth-child(3),.pos-page .pos-table td:nth-child(3){text-align:left;width:26%}
+.pos-status{overflow-wrap:anywhere;line-height:1.4}
 .pos-page .pos-table th:last-child,.pos-page .pos-table td:last-child{text-align:right;width:115px}
 .pos-page .pos-table tbody tr:not(.pos-detail-row){cursor:default}
 .pos-page .pos-table .pos-detail-row{cursor:default;background:transparent}
@@ -42,5 +45,5 @@
 .pos-period-error{margin:0 0 12px;padding:12px 16px;border:1px solid #f2b7b7;border-left:4px solid #d64b4b;border-radius:10px;background:#fff0f0;color:#a62929;font-size:14px;font-weight:600;line-height:1.4}
 .pos-page .pos-empty{text-align:center!important;padding:24px 12px;color:#687487}
 @media(max-width:850px){.pos-overview-grid{grid-template-columns:1fr;gap:12px}.pos-plot{height:220px}}
-@media(max-width:520px){.pos-stats{grid-template-columns:1fr;gap:8px}.pos-kpi{min-height:0;gap:5px}.pos-fields{grid-template-columns:1fr}.pos-page .pos-table{min-width:500px}.pos-plot{height:205px}}
+@media(max-width:520px){.pos-stats{grid-template-columns:1fr;gap:8px}.pos-kpi{min-height:0;gap:5px}.pos-fields{grid-template-columns:1fr}.pos-plot{height:205px}}
 @media(prefers-reduced-motion:reduce){.pos-open{transition:none}}
