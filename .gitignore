@@ -20,3 +20,6 @@ venv/
 /frontend/data/*
 !/frontend/data/.gitkeep
 *.xlsm
+
+# Archives with local demonstration data
+/demo/
