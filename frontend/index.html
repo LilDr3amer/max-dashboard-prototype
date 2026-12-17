@@ -1,1 +1,111 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Сервисы мониторинга — ИМЦ Статистика</title><link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/navigation.css"></head><body><main class="wrap"><div class="brand">ИМЦ Статистика</div><nav class="service-nav" aria-label="Сервисы"><a href="index.html">Главная</a><a href="pages/max.html">MAX</a><a href="pages/ub-cok.html">УБ ЦОК</a><a href="pages/pos.html">ПОС</a></nav><h1>Сервисы мониторинга</h1><p>Выберите направление мониторинга.</p></main></body></html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Главная — ИМЦ Статистика</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/service-layout.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body class="service-page home-page">
+<main class="wrap">
+  <header class="service-header home-header">
+    <div class="service-heading">
+      <div class="brand">ИМЦ Статистика</div>
+      <nav class="service-nav" aria-label="Сервисы">
+        <a href="index.html" aria-current="page">Главная</a><a href="pages/max.html">MAX</a>
+        <a href="pages/ub-cok.html">УБ ЦОК</a><a href="pages/pos.html">ПОС</a>
+      </nav>
+      <h1>Сводка по цифровым сервисам</h1>
+      <p class="sub">Мониторинг образовательных организаций ПКГО</p>
+    </div>
+  </header>
+  <section class="home-grid" aria-label="Основные показатели">
+    <article class="card home-card" aria-labelledby="maxTitle">
+      <div class="home-card-head"><h2 id="maxTitle">MAX</h2><p>Средняя активность по учреждениям ПКГО</p></div>
+      <div class="home-metrics">
+        <div class="home-metric">
+          <h3>Активные педагоги</h3>
+          <strong class="home-value" id="maxTeachers">—</strong>
+          <div class="home-meter" aria-hidden="true"><span id="maxTeachersBar"></span><i style="left:75%"></i></div>
+          <div class="home-threshold">Минимум — 60% · Цель — 75%</div>
+          <p class="hint" id="maxTeachersCoverage"></p>
+        </div>
+        <div class="home-metric">
+          <h3>Активные обучающиеся</h3>
+          <strong class="home-value" id="maxStudents">—</strong>
+          <div class="home-meter" aria-hidden="true"><span id="maxStudentsBar"></span><i style="left:30%"></i></div>
+          <div class="home-threshold">Минимум — 20% · Цель — 30%</div>
+          <p class="hint" id="maxStudentsCoverage"></p>
+        </div>
+      </div>
+      <footer class="home-card-footer">
+        <p class="hint" id="maxSummary" role="status">Загрузка данных…</p>
+        <a class="home-link" href="pages/max.html">Подробнее о MAX <span aria-hidden="true">→</span></a>
+      </footer>
+    </article>
+    <article class="card home-card" aria-labelledby="ubTitle">
+      <div class="home-card-head"><h2 id="ubTitle">УБ ЦОК</h2><p>Использование сервиса по всему ПКГО</p></div>
+      <div class="home-metrics">
+        <div class="home-metric">
+          <h3>Общий показатель</h3>
+          <strong class="home-value" id="ubRate">—</strong>
+          <div class="home-meter" aria-hidden="true"><span id="ubRateBar"></span><i id="ubTargetMarker" style="left:15%"></i></div>
+          <div class="home-threshold" id="ubThreshold">Минимум — 12% · Цель — 15%</div>
+          <p class="hint" id="ubCoverage"></p>
+        </div>
+        <div class="home-metric">
+          <h3>Количество пользователей</h3>
+          <strong class="home-value" id="ubActual">—</strong>
+          <p class="hint" id="ubPopulation"></p>
+        </div>
+      </div>
+      <footer class="home-card-footer">
+        <p class="hint" id="ubSummary" role="status">Загрузка данных…</p>
+        <a class="home-link" href="pages/ub-cok.html">Подробнее об УБ ЦОК <span aria-hidden="true">→</span></a>
+      </footer>
+    </article>
+    <article class="card home-card" aria-labelledby="posTitle">
+      <div class="home-card-head"><h2 id="posTitle">ПОС</h2><p>Обращения граждан по всем учреждениям</p></div>
+      <div class="home-metrics">
+        <div class="home-metric">
+          <h3>Всего обращений</h3>
+          <strong class="home-value" id="posTotal">—</strong>
+          <p class="hint">За весь доступный период</p>
+        </div>
+        <div class="home-pos-stat">
+          <div><h3><i class="home-dot approved"></i>Согласовано с УО</h3><p class="hint" id="posApprovalNote"></p></div>
+          <strong id="posApproved">—</strong>
+        </div>
+        <div class="home-pos-stat">
+          <div><h3><i class="home-dot remarks"></i>Ответы с замечаниями</h3><p class="hint" id="posRemarksNote"></p></div>
+          <strong id="posRemarks">—</strong>
+        </div>
+      </div>
+      <footer class="home-card-footer">
+        <p class="hint" id="posSummary" role="status">Загрузка данных…</p>
+        <a class="home-link" href="pages/pos.html">Подробнее о ПОС <span aria-hidden="true">→</span></a>
+      </footer>
+    </article>
+  </section>
+  <section class="table-card home-freshness" aria-labelledby="freshnessTitle">
+    <div class="table-head"><h2 id="freshnessTitle">Актуальность данных</h2></div>
+    <div class="home-table-scroll">
+      <table>
+        <thead><tr><th scope="col">Сервис</th><th scope="col">Период данных</th><th scope="col">Источник</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">MAX</th><td id="maxPeriod">Загрузка…</td><td>Excel</td></tr>
+          <tr><th scope="row">УБ ЦОК</th><td id="ubPeriod">Загрузка…</td><td>Excel</td></tr>
+          <tr><th scope="row">ПОС</th><td id="posPeriod">Загрузка…</td><td>Excel</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot">MAX и УБ ЦОК — последний отчётный период каждого сервиса. ПОС — диапазон дат подачи всех импортированных обращений.</p>
+  </section>
+  <p class="home-method hint">MAX: среднее арифметическое процентов по учреждениям, без учёта численности. Показатели УБ ЦОК могут уточняться после обновления исходной выгрузки.</p>
+</main>
+<script type="module" src="js/modules/home.js"></script>
+</body>
+</html>
