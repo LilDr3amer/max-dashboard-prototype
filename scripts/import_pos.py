@@ -26,6 +26,16 @@ HEADERS = {
     "notes": "примечания",
 }
 
+# Only identity and submission date are required. Other columns may be omitted.
+REQUIRED = {"id", "organization", "submitted"}
+CATEGORY_ALIASES = ("категория", "подкатегория")
+OPTIONAL_DEFAULTS = {
+    "deadline": None, "category": "", "categoryLabel": "Категория / подкатегория",
+    "status": "", "correctness": "", "notes": "",
+    "informed": None, "approved": None, "informedText": "",
+    "approvedText": "", "hasRemarks": None,
+}
+
 
 def clean(value):
     return str(value).strip() if value is not None else ""
@@ -89,14 +99,18 @@ def read_book(path):
     try:
         sheet = book["Свод"]
         columns = {}
+        category_label = 'Категория'
         for cell in sheet[1]:
             title = key(cell.value)
             for name, prefix in HEADERS.items():
-                if title == prefix or title.startswith(prefix + " ("):
+                aliases = CATEGORY_ALIASES if name == "category" else (prefix,)
+                if any(title == alias or title.startswith(alias + " (") for alias in aliases):
+                    if name == "category":
+                        category_label = "Подкатегория" if title.startswith("подкатегория") else "Категория"
                     if name in columns:
                         raise ValueError(f"Повтор заголовка: {prefix}")
                     columns[name] = cell.column
-        missing = HEADERS.keys() - columns.keys()
+        missing = REQUIRED - columns.keys()
         if missing:
             raise ValueError("Нет обязательных столбцов: " + ", ".join(HEADERS[k] for k in sorted(missing)))
         records = {}
@@ -112,17 +126,23 @@ def read_book(path):
                 if ident in records:
                     raise ValueError(f"Повтор номера обращения {ident}")
                 submitted = parse_date(values["submitted"])
-                deadline = parse_date(values["deadline"], optional=True)
-                if deadline and deadline < submitted:
-                    raise ValueError("Срок ответа раньше даты подачи")
-                record = {name: clean(values[name]) for name in
-                          ("category", "status", "correctness", "notes")}
-                record.update(id=ident, organization=organization, submitted=submitted,
-                              deadline=deadline, informed=yes_no(values["informed"]),
-                              approved=yes_no(values["approved"]),
-                              informedText=clean(values["informed"]),
-                              approvedText=clean(values["approved"]),
-                              hasRemarks=correctness_flag(values["correctness"]))
+                record = dict(id=ident, organization=organization, submitted=submitted)
+                if "deadline" in values:
+                    deadline = parse_date(values["deadline"], optional=True)
+                    if deadline and deadline < submitted:
+                        raise ValueError("Срок ответа раньше даты подачи")
+                    record["deadline"] = deadline
+                for name in ("category", "status", "correctness", "notes"):
+                    if name in values:
+                        record[name] = clean(values[name])
+                if "category" in values:
+                    record["categoryLabel"] = category_label
+                for name in ("informed", "approved"):
+                    if name in values:
+                        record[name] = yes_no(values[name])
+                        record[name + "Text"] = clean(values[name])
+                if "correctness" in values:
+                    record["hasRemarks"] = correctness_flag(values["correctness"])
                 records[ident] = record
             except ValueError as exc:
                 raise ValueError(f"Лист Свод, строка {row}: {exc}") from exc
@@ -141,7 +161,12 @@ def main():
     incoming = read_book(args.source)
     previous = json.loads(args.output.read_text(encoding="utf-8"))["appeals"] if args.output.exists() else []
     merged = {record["id"]: record for record in previous}
-    merged.update(incoming)
+    for ident, record in incoming.items():
+        # An omitted column is not an explicit correction; an empty cell is.
+        prior = merged.get(ident, {})
+        merged[ident] = {**OPTIONAL_DEFAULTS, **prior, **record}
+        if merged[ident]["deadline"] and merged[ident]["deadline"] < merged[ident]["submitted"]:
+            raise ValueError(f"Обращение {ident}: срок ответа раньше даты подачи. Уточните срок в новой выгрузке.")
     records = sorted(merged.values(), key=lambda r: (r["submitted"], r["id"]))
     output = {"appeals": records}
     args.output.parent.mkdir(parents=True, exist_ok=True)

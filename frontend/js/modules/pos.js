@@ -107,11 +107,11 @@ function renderRegistry() {
         detail.className='pos-details';heading.textContent='Обращение № '+record.id;fields.className='pos-fields';
         createField(fields,'Дата подачи',formatDate(record.submitted));
         createField(fields,'Срок ответа',formatDate(record.deadline));
-        createField(fields,'Категория',record.category);
+        createField(fields,record.categoryLabel||'Категория',record.category);
         createField(fields,'Статус',record.status);
         createField(fields,'Исполнитель проинформирован',yesNo(record.informed,record.informedText));
         createField(fields,'Согласование с УО',yesNo(record.approved,record.approvedText));
-        createField(fields,'Корректность ответа',record.correctness,true);
+        createField(fields,'Корректность ответа',record.correctness||'Нет данных',true);
         createField(fields,'Примечания',record.notes,true);
         detail.append(heading,fields);cell.append(detail);
         function updateOpen() {
